@@ -1,0 +1,80 @@
+# ==============================================================================
+# Arduino / C / C++ — Artefactos de compilación
+# ==============================================================================
+build/
+**/build/
+*.hex
+*.elf
+*.bin
+*.eep
+*.map
+*.lst
+*.sym
+*.lss
+*.o
+*.d
+*.a
+*.obj
+*.exe
+*.out
+*.pdb
+*.ilk
+*.pch
+*.tmp
+*.bak
+Debug/
+Release/
+
+# ==============================================================================
+# PlatformIO
+# ==============================================================================
+.pio/
+.pioenvs/
+.piolibdeps/
+.clang_complete
+.gcc-flags.json
+compile_commands.json
+
+# ==============================================================================
+# VS Code (ignorar archivos locales/cache, permitir configuración compartible)
+# ==============================================================================
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+!.vscode/tasks.json
+!.vscode/launch.json
+.vscode/*.log
+.vscode/ipch/
+.vscode/browse.vc.db*
+
+# ==============================================================================
+# Windows
+# ==============================================================================
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+Desktop.ini
+desktop.ini
+$RECYCLE.BIN/
+*.lnk
+*.cab
+*.msi
+*.msix
+*.msm
+*.msp
+
+# ==============================================================================
+# Obsidian (aplica tanto a .obsidian/ en raíz como a docs/.obsidian/)
+# Se versiona la configuración general del vault, pero se ignora el estado de
+# ventanas, cachés y temporales que generan conflictos constantes en Git.
+# ==============================================================================
+**/.obsidian/workspace.json
+**/.obsidian/workspace-mobile.json
+**/.obsidian/cache
+**/.obsidian/cache/
+**/.obsidian/plugins/*/cache/
+**/.obsidian/plugins/*/*.tmp
+**/.obsidian/plugins/*/*.bak
+**/.obsidian/plugins/*/data.json.bak
+**/.trash/

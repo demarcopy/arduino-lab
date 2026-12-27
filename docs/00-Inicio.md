@@ -1,0 +1,48 @@
+---
+tipo: moc
+tags:
+  - inicio
+  - arduino
+  - electronica
+  - embebidos
+---
+
+# Arduino Lab — Mapa de Contenido (MOC)
+
+Bienvenido a tu base de conocimiento de **electrónica y sistemas embebidos**. Este espacio está organizado para conectar teoría, hojas de datos resumidas de componentes y bitácoras de experimentos reales.
+
+---
+
+## 1. Conceptos teóricos (`01-conceptos/`)
+Apuntes de electrónica básica, arquitectura de microcontroladores y C/C++ aplicado a Arduino.
+
+- *Temas sugeridos para ir creando:*
+  - [[ley-de-ohm|Ley de Ohm y potencia eléctrica]]
+  - [[entradas-salidas-digitales|Entradas y salidas digitales (HIGH/LOW, Pull-up)]]
+  - [[pwm-y-analogico|Señales analógicas, ADC y PWM]]
+  - [[tiempo-sin-bloqueo-millis|Temporización sin bloqueo con millis()]]
+  - [[comunicacion-serial|Comunicación Serial (UART)]]
+
+---
+
+## 2. Componentes (`02-componentes/`)
+Fichas técnicas rápidas con pines, voltajes, límites de corriente, fórmulas y usos típicos.
+
+- [[led|LED (Diodo Emisor de Luz)]]
+- [[resistencia|Resistencia]]
+
+---
+
+## 3. Experimentos (`03-experimentos/`)
+Registro práctico de circuitos probados en protoboard, mediciones, código y errores resueltos.
+
+- Usá la plantilla [[experimento-template]] cada vez que documentes una práctica nueva.
+- Seguí tu avance general desde `bitacora.md` en la raíz del repositorio.
+
+---
+
+## 4. Recursos y Plantillas
+- Plantilla de práctica: [[experimento-template]]
+- Imágenes, fotos de protoboard y esquemáticos: carpeta `assets/`
+- Código fuente de Arduino: carpeta `sketches/` en la raíz del repositorio
+- Resumen rápido de sintaxis C/Arduino: `cheatsheets/fundamentos-c-arduino.md`
