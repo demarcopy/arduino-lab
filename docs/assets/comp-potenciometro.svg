@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320" width="680" height="320" font-family="Segoe UI, Arial, sans-serif">
+  <!-- Background card -->
+  <rect x="4" y="4" width="672" height="312" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="28" y="38" font-size="18" font-weight="700" fill="#0f172a">Potenciómetro (B10K) — Pinout y divisor de tensión</text>
+  <line x1="28" y1="50" x2="652" y2="50" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- Left: Physical potentiometer -->
+  <text x="168" y="76" font-size="13" font-weight="600" fill="#475569" text-anchor="middle">Vista física (3 pines)</text>
+
+  <!-- Metal body -->
+  <circle cx="168" cy="144" r="50" fill="#cbd5e1" stroke="#475569" stroke-width="2.2"/>
+  <!-- Knob shaft -->
+  <circle cx="168" cy="144" r="24" fill="#2563eb" stroke="#1e40af" stroke-width="2"/>
+  <line x1="168" y1="144" x2="184" y2="128" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+  <text x="168" y="182" font-size="10.5" font-weight="700" fill="#1e293b" text-anchor="middle">B10K</text>
+
+  <!-- Pin housing base -->
+  <rect x="122" y="188" width="92" height="16" rx="3" fill="#94a3b8" stroke="#475569" stroke-width="1.5"/>
+
+  <!-- 3 Pins -->
+  <rect x="134" y="204" width="8" height="34" rx="2" fill="#475569"/>
+  <rect x="164" y="204" width="8" height="34" rx="2" fill="#0f766e"/>
+  <rect x="194" y="204" width="8" height="34" rx="2" fill="#dc2626"/>
+
+  <!-- Labels for pins -->
+  <line x1="138" y1="238" x2="96" y2="262" stroke="#475569" stroke-width="1.8"/>
+  <text x="90" y="266" font-size="12" font-weight="700" fill="#334155" text-anchor="end">1 · GND (0V)</text>
+
+  <line x1="168" y1="238" x2="168" y2="276" stroke="#0f766e" stroke-width="1.8"/>
+  <text x="168" y="294" font-size="12" font-weight="700" fill="#0f766e" text-anchor="middle">2 · Cursor → A0</text>
+
+  <line x1="198" y1="238" x2="240" y2="262" stroke="#dc2626" stroke-width="1.8"/>
+  <text x="246" y="266" font-size="12" font-weight="700" fill="#dc2626" text-anchor="start">3 · 5V (Vcc)</text>
+
+  <!-- Divider -->
+  <line x1="340" y1="68" x2="340" y2="296" stroke="#e2e8f0" stroke-width="1.5" stroke-dasharray="4,4"/>
+
+  <!-- Right: Schematic voltage divider -->
+  <text x="506" y="76" font-size="13" font-weight="600" fill="#475569" text-anchor="middle">Esquema eléctrico (Divisor variable)</text>
+
+  <!-- 5V Top -->
+  <rect x="412" y="96" width="52" height="24" rx="5" fill="#dc2626"/>
+  <text x="438" y="112" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">5V</text>
+  <line x1="438" y1="120" x2="438" y2="140" stroke="#334155" stroke-width="2.5"/>
+
+  <!-- Vertical resistor track -->
+  <rect x="424" y="140" width="28" height="86" rx="3" fill="#fef3c7" stroke="#b45309" stroke-width="2.2"/>
+  <text x="410" y="187" font-size="11.5" font-weight="700" fill="#92400e" text-anchor="end">10 kΩ</text>
+
+  <!-- Wiper arrow to A0 -->
+  <line x1="456" y1="183" x2="528" y2="183" stroke="#0f766e" stroke-width="2.5"/>
+  <polygon points="452,183 464,176 464,190" fill="#0f766e"/>
+  <rect x="528" y="166" width="112" height="34" rx="6" fill="#0f766e"/>
+  <text x="584" y="182" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">Pin A0 (ADC)</text>
+  <text x="584" y="195" font-size="10" fill="#ccfbf1" text-anchor="middle">0V .. 5V → 0..1023</text>
+
+  <!-- GND Bottom -->
+  <line x1="438" y1="226" x2="438" y2="246" stroke="#334155" stroke-width="2.5"/>
+  <line x1="422" y1="246" x2="454" y2="246" stroke="#334155" stroke-width="2.5"/>
+  <line x1="428" y1="252" x2="448" y2="252" stroke="#334155" stroke-width="2"/>
+  <line x1="433" y1="258" x2="443" y2="258" stroke="#334155" stroke-width="1.8"/>
+  <text x="438" y="273" font-size="11.5" font-weight="700" fill="#334155" text-anchor="middle">GND</text>
+
+  <!-- Warning note -->
+  <rect x="366" y="282" width="286" height="22" rx="5" fill="#fee2e2" stroke="#fca5a5" stroke-width="1.2"/>
+  <text x="509" y="297" font-size="10.8" font-weight="700" fill="#991b1b" text-anchor="middle">Nunca conectes 5V o GND en la pata central (corto)</text>
+</svg>

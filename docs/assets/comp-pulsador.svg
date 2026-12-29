@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320" width="680" height="320" font-family="Segoe UI, Arial, sans-serif">
+  <!-- Background card -->
+  <rect x="4" y="4" width="672" height="312" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="28" y="38" font-size="18" font-weight="700" fill="#0f172a">Pulsador táctil (4 patas) — Conexión interna e INPUT_PULLUP</text>
+  <line x1="28" y1="50" x2="652" y2="50" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- Left: Top view of 4-pin tactile switch -->
+  <text x="168" y="76" font-size="13" font-weight="600" fill="#475569" text-anchor="middle">Conexión interna (vista superior)</text>
+
+  <!-- Pins sticking out -->
+  <rect x="78" y="122" width="30" height="10" rx="2" fill="#94a3b8"/>
+  <rect x="228" y="122" width="30" height="10" rx="2" fill="#94a3b8"/>
+  <rect x="78" y="204" width="30" height="10" rx="2" fill="#94a3b8"/>
+  <rect x="228" y="204" width="30" height="10" rx="2" fill="#94a3b8"/>
+
+  <!-- Pin labels -->
+  <circle cx="64" cy="127" r="11" fill="#16a34a"/>
+  <text x="64" y="131" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">A</text>
+
+  <circle cx="272" cy="127" r="11" fill="#64748b"/>
+  <text x="272" y="131" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">B</text>
+
+  <circle cx="64" cy="209" r="11" fill="#64748b"/>
+  <text x="64" y="213" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">C</text>
+
+  <circle cx="272" cy="209" r="11" fill="#16a34a"/>
+  <text x="272" y="213" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">D</text>
+
+  <!-- Switch body -->
+  <rect x="108" y="102" width="120" height="132" rx="10" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <!-- Corner rivets -->
+  <circle cx="122" cy="116" r="4" fill="#64748b"/>
+  <circle cx="214" cy="116" r="4" fill="#64748b"/>
+  <circle cx="122" cy="220" r="4" fill="#64748b"/>
+  <circle cx="214" cy="220" r="4" fill="#64748b"/>
+
+  <!-- Internal always-connected bars (A-B and C-D) -->
+  <line x1="108" y1="127" x2="228" y2="127" stroke="#dc2626" stroke-width="3" stroke-dasharray="5,3"/>
+  <line x1="108" y1="209" x2="228" y2="209" stroke="#2563eb" stroke-width="3" stroke-dasharray="5,3"/>
+
+  <!-- Center button cap with switch symbol -->
+  <circle cx="168" cy="168" r="28" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
+  <!-- Internal NO switch line -->
+  <line x1="168" y1="127" x2="168" y2="152" stroke="#94a3b8" stroke-width="2"/>
+  <line x1="168" y1="184" x2="168" y2="209" stroke="#94a3b8" stroke-width="2"/>
+  <line x1="168" y1="184" x2="180" y2="154" stroke="#facc15" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="168" cy="152" r="3" fill="#ffffff"/>
+  <circle cx="168" cy="184" r="3" fill="#ffffff"/>
+
+  <!-- Legend below left -->
+  <text x="168" y="256" font-size="11.5" font-weight="700" fill="#dc2626" text-anchor="middle">A–B siempre unidos  ·  C–D siempre unidos</text>
+  <rect x="44" y="268" width="248" height="28" rx="6" fill="#dcfce7" stroke="#86efac" stroke-width="1.5"/>
+  <text x="168" y="286" font-size="11.5" font-weight="700" fill="#166534" text-anchor="middle">Usá diagonal (A y D): siempre funciona</text>
+
+  <!-- Divider -->
+  <line x1="336" y1="68" x2="336" y2="294" stroke="#e2e8f0" stroke-width="1.5" stroke-dasharray="4,4"/>
+
+  <!-- Right: INPUT_PULLUP diagram -->
+  <text x="506" y="76" font-size="13" font-weight="600" fill="#475569" text-anchor="middle">Conexión recomendada: INPUT_PULLUP</text>
+
+  <!-- Arduino box -->
+  <rect x="364" y="102" width="124" height="122" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/>
+  <text x="426" y="122" font-size="12" font-weight="700" fill="#0f766e" text-anchor="middle">Arduino (interno)</text>
+  <!-- Internal 5V and pull-up resistor -->
+  <text x="426" y="142" font-size="11" font-weight="700" fill="#dc2626" text-anchor="middle">5V</text>
+  <line x1="426" y1="146" x2="426" y2="156" stroke="#334155" stroke-width="1.8"/>
+  <rect x="416" y="156" width="20" height="30" rx="2" fill="#fef3c7" stroke="#b45309" stroke-width="1.6"/>
+  <text x="454" y="175" font-size="10" fill="#92400e">~30kΩ</text>
+  <line x1="426" y1="186" x2="426" y2="202" stroke="#334155" stroke-width="1.8"/>
+  <circle cx="426" cy="202" r="3.5" fill="#0f766e"/>
+  <line x1="426" y1="202" x2="546" y2="202" stroke="#0f766e" stroke-width="2.5"/>
+  <text x="514" y="194" font-size="11.5" font-weight="700" fill="#0f766e" text-anchor="middle">Pin D2</text>
+
+  <!-- External push button symbol -->
+  <circle cx="546" cy="202" r="4" fill="#334155"/>
+  <line x1="546" y1="202" x2="584" y2="186" stroke="#334155" stroke-width="2.8" stroke-linecap="round"/>
+  <line x1="566" y1="176" x2="566" y2="192" stroke="#64748b" stroke-width="2"/>
+  <line x1="556" y1="176" x2="576" y2="176" stroke="#64748b" stroke-width="2.5"/>
+  <circle cx="590" cy="202" r="4" fill="#334155"/>
+  <line x1="590" y1="202" x2="622" y2="202" stroke="#334155" stroke-width="2.5"/>
+  <line x1="622" y1="202" x2="622" y2="226" stroke="#334155" stroke-width="2.5"/>
+
+  <!-- GND -->
+  <line x1="606" y1="226" x2="638" y2="226" stroke="#334155" stroke-width="2.5"/>
+  <line x1="612" y1="232" x2="632" y2="232" stroke="#334155" stroke-width="2"/>
+  <line x1="617" y1="238" x2="627" y2="238" stroke="#334155" stroke-width="1.8"/>
+  <text x="622" y="254" font-size="11.5" font-weight="700" fill="#334155" text-anchor="middle">GND</text>
+
+  <!-- Logic state box -->
+  <rect x="364" y="266" width="286" height="30" rx="6" fill="#fef9c3" stroke="#fde047" stroke-width="1.5"/>
+  <text x="507" y="285" font-size="11.5" font-weight="700" fill="#854d0e" text-anchor="middle">Suelto = HIGH (1)   |   Presionado = LOW (0)</text>
+</svg>

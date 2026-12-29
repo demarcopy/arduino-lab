@@ -13,6 +13,8 @@ tags:
 
 # Resistencia
 
+![[comp-resistencia.svg|600]]
+
 Una **resistencia** (o resistor) es un componente pasivo **sin polaridad** que se opone al paso de la corriente eléctrica. Se mide en **ohmios ($\Omega$)** y se rige por la Ley de Ohm:
 
 $$V = I \cdot R \qquad P = V \cdot I = I^2 \cdot R$$

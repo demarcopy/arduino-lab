@@ -30,6 +30,10 @@ Fichas técnicas rápidas con pines, voltajes, límites de corriente, fórmulas 
 
 - [[led|LED (Diodo Emisor de Luz)]]
 - [[resistencia|Resistencia]]
+- [[pulsador|Pulsador (Push Button)]]
+- [[potenciometro|Potenciómetro]]
+- [[protoboard|Protoboard (Breadboard)]]
+- [[buzzer|Buzzer (Zumbador)]]
 
 ---
 

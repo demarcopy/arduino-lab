@@ -13,6 +13,8 @@ tags:
 
 # LED (Diodo Emisor de Luz)
 
+![[comp-led.svg|600]]
+
 Un **LED** (*Light Emitting Diode*) es un semiconductor que emite luz cuando circula corriente eléctrica a través de él en sentido directo. **Siempre requiere una [[resistencia]] en serie** para limitar la corriente; de lo contrario, puede quemarse el LED o dañar el pin del microcontrolador.
 
 ## Polaridad e identificación

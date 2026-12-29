@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320" width="680" height="320" font-family="Segoe UI, Arial, sans-serif">
+  <!-- Background card -->
+  <rect x="4" y="4" width="672" height="312" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="28" y="38" font-size="18" font-weight="700" fill="#0f172a">Buzzer (Zumbador) — Activo vs. Pasivo y polaridad</text>
+  <line x1="28" y1="50" x2="652" y2="50" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- Left panel: Active Buzzer -->
+  <rect x="28" y="64" width="298" height="196" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="177" y="88" font-size="14" font-weight="700" fill="#0f766e" text-anchor="middle">Buzzer Activo (oscilador interno)</text>
+
+  <!-- Top view + Bottom view icons -->
+  <!-- Cylinder top view -->
+  <circle cx="116" cy="142" r="34" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
+  <circle cx="116" cy="142" r="8" fill="#475569"/>
+  <text x="95" y="136" font-size="14" font-weight="700" fill="#ffffff">+</text>
+  <!-- White sticker badge -->
+  <rect x="92" y="150" width="48" height="12" rx="2" fill="#f8fafc"/>
+  <text x="116" y="159" font-size="7.5" font-weight="700" fill="#334155" text-anchor="middle">REMOVE</text>
+  <text x="116" y="191" font-size="10.5" fill="#475569" text-anchor="middle">Base negra sellada</text>
+
+  <!-- Pins & polarity -->
+  <rect x="208" y="114" width="52" height="44" rx="4" fill="#1e293b"/>
+  <text x="220" y="132" font-size="13" font-weight="700" fill="#f87171">+</text>
+  <text x="244" y="132" font-size="13" font-weight="700" fill="#93c5fd">−</text>
+  <rect x="220" y="158" width="5" height="36" rx="1.5" fill="#94a3b8"/>
+  <rect x="244" y="158" width="5" height="24" rx="1.5" fill="#94a3b8"/>
+  <text x="202" y="196" font-size="10.5" font-weight="700" fill="#dc2626">Pin</text>
+  <text x="255" y="186" font-size="10.5" font-weight="700" fill="#2563eb">GND</text>
+
+  <!-- Control summary -->
+  <rect x="44" y="206" width="266" height="42" rx="6" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1.2"/>
+  <text x="177" y="223" font-size="11.5" font-weight="700" fill="#115e59" text-anchor="middle">Control: digitalWrite(pin, HIGH)</text>
+  <text x="177" y="239" font-size="10.5" fill="#475569" text-anchor="middle">Pitido fijo · Con 5V directo suena continuo</text>
+
+  <!-- Right panel: Passive Buzzer -->
+  <rect x="354" y="64" width="298" height="196" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="503" y="88" font-size="14" font-weight="700" fill="#7c3aed" text-anchor="middle">Buzzer Pasivo (frecuencia variable)</text>
+
+  <!-- Bottom view showing green PCB -->
+  <circle cx="442" cy="142" r="34" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
+  <circle cx="442" cy="142" r="27" fill="#15803d"/>
+  <!-- Solder pads on PCB -->
+  <circle cx="430" cy="142" r="5" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
+  <circle cx="454" cy="142" r="5" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="442" y="191" font-size="10.5" fill="#166534" font-weight="600" text-anchor="middle">Se ve placa PCB verde abajo</text>
+
+  <!-- Square wave icon -->
+  <rect x="524" y="114" width="104" height="58" rx="6" fill="#f5f3ff" stroke="#ddd6fe" stroke-width="1.4"/>
+  <polyline points="534,154 544,154 544,130 558,130 558,154 572,154 572,130 586,130 586,154 600,154 600,130 616,130" fill="none" stroke="#7c3aed" stroke-width="2.4"/>
+  <text x="576" y="187" font-size="10.5" fill="#5b21b6" font-weight="600" text-anchor="middle">Señal cuadrada (Hz)</text>
+
+  <!-- Control summary -->
+  <rect x="370" y="206" width="266" height="42" rx="6" fill="#f5f3ff" stroke="#ddd6fe" stroke-width="1.2"/>
+  <text x="503" y="223" font-size="11.5" font-weight="700" fill="#5b21b6" text-anchor="middle">Control: tone(pin, freq) / noTone(pin)</text>
+  <text x="503" y="239" font-size="10.5" fill="#475569" text-anchor="middle">Notas y melodías · Con 5V directo solo hace "clic"</text>
+
+  <!-- Footer warning -->
+  <rect x="28" y="272" width="624" height="30" rx="6" fill="#fef3c7" stroke="#fcd34d" stroke-width="1.4"/>
+  <text x="340" y="291" font-size="11.5" font-weight="700" fill="#92400e" text-anchor="middle">Tip: en Arduino Uno/Nano, tone() usa Timer 2 y deshabilita PWM en pines D3 y D11 · Opcional: R 100 Ω en serie</text>
+</svg>

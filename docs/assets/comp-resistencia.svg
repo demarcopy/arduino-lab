@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 310" width="680" height="310" font-family="Segoe UI, Arial, sans-serif">
+  <!-- Background card -->
+  <rect x="4" y="4" width="672" height="302" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="28" y="38" font-size="18" font-weight="700" fill="#0f172a">Resistencia (4 bandas) — Ejemplo práctico: 220 Ω ±5%</text>
+  <line x1="28" y1="50" x2="652" y2="50" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- Leads -->
+  <rect x="64" y="138" width="110" height="8" rx="3" fill="#94a3b8"/>
+  <rect x="506" y="138" width="110" height="8" rx="3" fill="#94a3b8"/>
+
+  <!-- Resistor ceramic body (classic peanut/axial shape) -->
+  <path d="M 174 114 C 174 102, 206 102, 218 112 L 462 112 C 474 102, 506 102, 506 114 L 506 170 C 506 182, 474 182, 462 172 L 218 172 C 206 182, 174 182, 174 170 Z" fill="#fde68a" stroke="#b45309" stroke-width="2.2"/>
+
+  <!-- 4 Color bands: Red, Red, Brown, Gold -->
+  <rect x="228" y="113" width="24" height="58" fill="#dc2626"/>
+  <rect x="284" y="113" width="24" height="58" fill="#dc2626"/>
+  <rect x="340" y="113" width="24" height="58" fill="#78350f"/>
+  <rect x="434" y="113" width="24" height="58" fill="#d97706"/>
+
+  <!-- Top leader lines & labels -->
+  <line x1="240" y1="112" x2="205" y2="82" stroke="#dc2626" stroke-width="1.6"/>
+  <text x="195" y="76" font-size="12" font-weight="700" fill="#dc2626" text-anchor="end">Banda 1: Rojo (2)</text>
+
+  <line x1="296" y1="112" x2="296" y2="82" stroke="#dc2626" stroke-width="1.6"/>
+  <text x="296" y="76" font-size="12" font-weight="700" fill="#dc2626" text-anchor="middle">Banda 2: Rojo (2)</text>
+
+  <line x1="352" y1="112" x2="395" y2="82" stroke="#78350f" stroke-width="1.6"/>
+  <text x="402" y="76" font-size="12" font-weight="700" fill="#78350f" text-anchor="start">Banda 3: Marrón (×10)</text>
+
+  <!-- Bottom leader line for tolerance -->
+  <line x1="446" y1="172" x2="478" y2="204" stroke="#b45309" stroke-width="1.6"/>
+  <text x="484" y="210" font-size="12" font-weight="700" fill="#b45309">Banda 4: Dorado (±5%)</text>
+
+  <!-- Calculation pill -->
+  <rect x="42" y="200" width="376" height="44" rx="8" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.5"/>
+  <text x="230" y="219" font-size="13" font-weight="700" fill="#1e3a8a" text-anchor="middle">Lectura:  2  2  ×  10  =  220 Ω  (±5%)</text>
+  <text x="230" y="236" font-size="11" fill="#475569" text-anchor="middle">Sin polaridad: se puede conectar en cualquier sentido</text>
+
+  <!-- Schematic symbols footer -->
+  <line x1="28" y1="258" x2="652" y2="258" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="42" y="284" font-size="12" font-weight="600" fill="#475569">Símbolo IEC:</text>
+  <line x1="126" y1="280" x2="152" y2="280" stroke="#334155" stroke-width="2"/>
+  <rect x="152" y="272" width="44" height="16" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+  <line x1="196" y1="280" x2="222" y2="280" stroke="#334155" stroke-width="2"/>
+
+  <text x="260" y="284" font-size="12" font-weight="600" fill="#475569">Símbolo ANSI:</text>
+  <polyline points="354,280 374,280 379,272 387,288 395,272 403,288 411,272 419,288 424,280 444,280" fill="none" stroke="#334155" stroke-width="2"/>
+
+  <text x="642" y="284" font-size="12" font-weight="700" fill="#0f766e" text-anchor="end">Ley de Ohm: V = I · R</text>
+</svg>
