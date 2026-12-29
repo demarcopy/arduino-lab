@@ -28,12 +28,23 @@ Apuntes de electrónica básica, arquitectura de microcontroladores y C/C++ apli
 ## 2. Componentes (`02-componentes/`)
 Fichas técnicas rápidas con pines, voltajes, límites de corriente, fórmulas y usos típicos.
 
-- [[led|LED (Diodo Emisor de Luz)]]
-- [[resistencia|Resistencia]]
-- [[pulsador|Pulsador (Push Button)]]
-- [[potenciometro|Potenciómetro]]
-- [[protoboard|Protoboard (Breadboard)]]
-- [[buzzer|Buzzer (Zumbador)]]
+- **[[mi-inventario|Mi inventario de hardware y proyectos posibles]]**
+- **Placa y prototipado:**
+  - [[arduino-uno|Arduino Uno R3]]
+  - [[protoboard|Protoboard (Breadboard)]]
+- **Componentes básicos:**
+  - [[led|LED (Diodo Emisor de Luz)]]
+  - [[resistencia|Resistencia]]
+  - [[pulsador|Pulsador (Push Button)]]
+  - [[potenciometro|Potenciómetro]]
+- **Sensores:**
+  - [[sensor-pir-hc-sr501|Sensor de movimiento PIR (HC-SR501)]]
+  - [[sensor-ir-obstaculos|Sensor de obstáculos IR (MH-B / FC-51)]]
+  - [[sensor-lluvia-humedad|Sensores de lluvia y humedad de suelo (LM393)]]
+- **Salidas y displays:**
+  - [[tira-ws2812b|Barra de 8 LEDs RGB direccionables (WS2812B)]]
+  - [[display-tm1637|Display 7 segmentos de 4 dígitos (TM1637)]]
+  - [[buzzer|Buzzer (Zumbador)]]
 
 ---
 

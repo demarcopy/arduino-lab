@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320" width="680" height="320" font-family="Segoe UI, Arial, sans-serif">
+  <!-- Background card -->
+  <rect x="4" y="4" width="672" height="312" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="28" y="38" font-size="18" font-weight="700" fill="#0f172a">Sensor de Movimiento PIR (HC-SR501) — Ajustes y conexión</text>
+  <line x1="28" y1="50" x2="652" y2="50" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- Left: Physical module diagram -->
+  <text x="172" y="76" font-size="13" font-weight="600" fill="#475569" text-anchor="middle">Controles y pines (vista inferior/lateral)</text>
+
+  <!-- Green PCB -->
+  <rect x="78" y="128" width="188" height="96" rx="8" fill="#15803d" stroke="#14532d" stroke-width="2"/>
+
+  <!-- White Fresnel dome peeking from top -->
+  <path d="M 102 128 A 70 46 0 0 1 242 128 Z" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
+  <text x="172" y="114" font-size="11" font-weight="700" fill="#475569" text-anchor="middle">Domo Fresnel</text>
+
+  <!-- 2 Orange trimpots -->
+  <rect x="106" y="176" width="34" height="34" rx="5" fill="#f97316" stroke="#c2410c" stroke-width="1.8"/>
+  <line x1="115" y1="193" x2="131" y2="193" stroke="#7c2d12" stroke-width="2.5"/>
+  <line x1="123" y1="185" x2="123" y2="201" stroke="#7c2d12" stroke-width="2.5"/>
+
+  <rect x="156" y="176" width="34" height="34" rx="5" fill="#f97316" stroke="#c2410c" stroke-width="1.8"/>
+  <line x1="165" y1="193" x2="181" y2="193" stroke="#7c2d12" stroke-width="2.5"/>
+  <line x1="173" y1="185" x2="173" y2="201" stroke="#7c2d12" stroke-width="2.5"/>
+
+  <!-- Yellow jumper H / L -->
+  <rect x="218" y="174" width="32" height="38" rx="4" fill="#facc15" stroke="#a16207" stroke-width="1.8"/>
+  <text x="234" y="191" font-size="10" font-weight="700" fill="#713f12" text-anchor="middle">H / L</text>
+  <text x="234" y="205" font-size="8.5" font-weight="600" fill="#713f12" text-anchor="middle">Modo</text>
+
+  <!-- 3 Header pins at center-top of PCB -->
+  <rect x="142" y="138" width="60" height="22" rx="3" fill="#1e293b"/>
+  <circle cx="154" cy="149" r="4" fill="#ef4444"/>
+  <circle cx="172" cy="149" r="4" fill="#facc15"/>
+  <circle cx="190" cy="149" r="4" fill="#60a5fa"/>
+  <text x="154" y="170" font-size="9" font-weight="700" fill="#ffffff" text-anchor="middle">VCC</text>
+  <text x="172" y="170" font-size="9" font-weight="700" fill="#fde047" text-anchor="middle">OUT</text>
+  <text x="190" y="170" font-size="9" font-weight="700" fill="#bfdbfe" text-anchor="middle">GND</text>
+
+  <!-- Callouts below left -->
+  <line x1="123" y1="210" x2="88" y2="246" stroke="#c2410c" stroke-width="1.5"/>
+  <text x="88" y="260" font-size="11" font-weight="700" fill="#c2410c" text-anchor="middle">Sensibilidad</text>
+  <text x="88" y="274" font-size="10" fill="#475569" text-anchor="middle">(3 m – 7 m)</text>
+
+  <line x1="173" y1="210" x2="173" y2="246" stroke="#c2410c" stroke-width="1.5"/>
+  <text x="173" y="260" font-size="11" font-weight="700" fill="#c2410c" text-anchor="middle">Tiempo retardo</text>
+  <text x="173" y="274" font-size="10" fill="#475569" text-anchor="middle">(3 s – 5 min)</text>
+
+  <line x1="234" y1="212" x2="262" y2="246" stroke="#a16207" stroke-width="1.5"/>
+  <text x="262" y="260" font-size="11" font-weight="700" fill="#854d0e" text-anchor="middle">Jumper H/L</text>
+  <text x="262" y="274" font-size="10" fill="#475569" text-anchor="middle">H: Repetible</text>
+
+  <!-- Divider -->
+  <line x1="336" y1="68" x2="336" y2="294" stroke="#e2e8f0" stroke-width="1.5" stroke-dasharray="4,4"/>
+
+  <!-- Right: Wiring to Arduino -->
+  <text x="506" y="76" font-size="13" font-weight="600" fill="#475569" text-anchor="middle">Conexión a Arduino Uno</text>
+
+  <!-- PIR pin block -->
+  <rect x="364" y="106" width="96" height="106" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="412" y="126" font-size="11.5" font-weight="700" fill="#166534" text-anchor="middle">HC-SR501</text>
+  <text x="448" y="152" font-size="11.5" font-weight="700" fill="#dc2626" text-anchor="end">VCC</text>
+  <text x="448" y="176" font-size="11.5" font-weight="700" fill="#b45309" text-anchor="end">OUT</text>
+  <text x="448" y="200" font-size="11.5" font-weight="700" fill="#2563eb" text-anchor="end">GND</text>
+
+  <!-- Arduino pin block -->
+  <rect x="546" y="106" width="104" height="106" rx="8" fill="#ecfeff" stroke="#0e7490" stroke-width="2"/>
+  <text x="598" y="126" font-size="11.5" font-weight="700" fill="#155e75" text-anchor="middle">Arduino Uno</text>
+  <text x="558" y="152" font-size="11.5" font-weight="700" fill="#dc2626">5V</text>
+  <text x="558" y="176" font-size="11.5" font-weight="700" fill="#b45309">Pin D2</text>
+  <text x="558" y="200" font-size="11.5" font-weight="700" fill="#2563eb">GND</text>
+
+  <!-- Wires -->
+  <line x1="460" y1="148" x2="546" y2="148" stroke="#dc2626" stroke-width="3"/>
+  <line x1="460" y1="172" x2="546" y2="172" stroke="#f59e0b" stroke-width="3"/>
+  <line x1="460" y1="196" x2="546" y2="196" stroke="#2563eb" stroke-width="3"/>
+
+  <!-- State & warm-up boxes -->
+  <rect x="364" y="228" width="286" height="28" rx="6" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.4"/>
+  <text x="507" y="246" font-size="11.5" font-weight="700" fill="#1e3a8a" text-anchor="middle">Movimiento = HIGH (3.3V)  |  Reposo = LOW</text>
+
+  <rect x="364" y="264" width="286" height="32" rx="6" fill="#fef3c7" stroke="#fcd34d" stroke-width="1.4"/>
+  <text x="507" y="284" font-size="11" font-weight="700" fill="#92400e" text-anchor="middle">Esperar 30–60 s al encender (calibración inicial)</text>
+</svg>
