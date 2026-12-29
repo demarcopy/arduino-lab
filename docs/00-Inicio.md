@@ -29,6 +29,7 @@ Apuntes de electrónica básica, arquitectura de microcontroladores y C/C++ apli
 Fichas técnicas rápidas con pines, voltajes, límites de corriente, fórmulas y usos típicos.
 
 - **[[mi-inventario|Mi inventario de hardware y proyectos posibles]]**
+- **[[proximas-compras|Próximas compras sugeridas]]**
 - **Placa y prototipado:**
   - [[arduino-uno|Arduino Uno R3]]
   - [[protoboard|Protoboard (Breadboard)]]
