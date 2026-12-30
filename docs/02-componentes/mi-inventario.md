@@ -58,7 +58,7 @@ Mapeo de todos los componentes, módulos y herramientas disponibles para armar e
 
 | Componente | Valores disponibles | Notas |
 | :--- | :--- | :--- |
-| [[resistencia\|Resistencias 1/4W]] | `10 Ω`, `100 Ω`, `220 Ω`, `330 Ω`, `1 kΩ`, `100 kΩ`, `1 MΩ` | Pendiente confirmar con el multímetro `DT9205` las dos tiras leídas como `21k` y `14k` (probablemente `2k`/`5.1k` y `10k`/`4.7k`). |
+| [[resistencia\|Resistencias 1/4W]] | `10 Ω`, `100 Ω`, `220 Ω`, `330 Ω`, `1 kΩ`, `4.7 kΩ`, `100 kΩ`, `1 MΩ` | Confirmada `4.7 kΩ` con `DT9205` (la tira anotada como `14k` midió `4.6 kΩ` en escala `20k`). La tira anotada como `21k` midió `0.2` en `200k` (~`200–220 Ω`, pendiente re-medir en escala `2k`). |
 
 ---
 

@@ -1,0 +1,1785 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Desk Buddy — Guía Visual Interactiva (arduino-lab)</title>
+  <style>
+    :root {
+      --bg: #0f131a;
+      --bg-elev: #171d27;
+      --bg-card: #1c2432;
+      --bg-hover: #242f41;
+      --border: #2c384d;
+      --text: #e8eef7;
+      --muted: #93a3ba;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --green: #34d399;
+      --green-soft: rgba(52, 211, 153, 0.14);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.14);
+      --red: #f87171;
+      --red-soft: rgba(248, 113, 113, 0.15);
+      --purple: #a78bfa;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      --radius: 14px;
+    }
+
+    [data-theme="light"] {
+      --bg: #f3f6fb;
+      --bg-elev: #ffffff;
+      --bg-card: #ffffff;
+      --bg-hover: #eef3fa;
+      --border: #d5dfed;
+      --text: #142033;
+      --muted: #52637c;
+      --accent: #0284c7;
+      --accent-soft: rgba(2, 132, 199, 0.11);
+      --green: #059669;
+      --green-soft: rgba(5, 150, 105, 0.11);
+      --amber: #d97706;
+      --amber-soft: rgba(217, 119, 6, 0.12);
+      --red: #dc2626;
+      --red-soft: rgba(220, 38, 38, 0.11);
+      --purple: #7c3aed;
+      --shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.5;
+    }
+
+    .wrap {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 20px 20px 64px;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px 24px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+    .brand h1 {
+      margin: 0 0 4px;
+      font-size: 1.5rem;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .badge {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      font-weight: 600;
+    }
+    .brand p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .progress-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      font-size: 0.85rem;
+    }
+    .progress-track {
+      width: 110px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--border);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--green));
+      transition: width 0.25s ease;
+    }
+    .btn {
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--text);
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, transform 0.08s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:hover { background: var(--bg-hover); border-color: var(--accent); }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: var(--accent);
+      color: #06131f;
+      border-color: transparent;
+    }
+    .btn-primary:hover { filter: brightness(1.08); background: var(--accent); }
+    .btn-danger { color: var(--red); }
+
+    /* Stage Selector */
+    .stage-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    @media (max-width: 900px) {
+      .stage-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 520px) {
+      .stage-grid { grid-template-columns: 1fr; }
+    }
+    .stage-card {
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      cursor: pointer;
+      transition: border-color 0.15s, transform 0.12s, background 0.15s;
+      position: relative;
+    }
+    .stage-card:hover { background: var(--bg-hover); transform: translateY(-1px); }
+    .stage-card.active {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-soft);
+    }
+    .stage-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+    .stage-tag {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+    }
+    .stage-card.active .stage-tag {
+      background: var(--accent);
+      color: #06131f;
+      border-color: transparent;
+    }
+    .stage-count {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+    .stage-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+      margin-bottom: 4px;
+    }
+    .stage-desc {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* Main Layout */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 20px;
+      align-items: start;
+      margin-bottom: 20px;
+    }
+    @media (max-width: 1024px) {
+      .main-grid { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .panel-head {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .panel-head h2 {
+      margin: 0;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .panel-body {
+      padding: 18px;
+    }
+
+    /* Wiring Diagram SVG */
+    .diagram-box {
+      background: #0b0f16;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      position: relative;
+    }
+    .diagram-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .wire-path {
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: opacity 0.2s, stroke-width 0.2s, filter 0.2s;
+      cursor: pointer;
+    }
+    .wire-path.dimmed { opacity: 0.14; }
+    .wire-path.highlighted {
+      stroke-width: 5 !important;
+      filter: drop-shadow(0 0 6px currentColor);
+      opacity: 1 !important;
+    }
+    .comp-node {
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+    .comp-node.future { opacity: 0.32; }
+    .comp-node.selected rect.frame {
+      stroke: #38bdf8 !important;
+      stroke-width: 2.5 !important;
+      filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.55));
+    }
+
+    .stepper-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 14px;
+      padding: 12px 14px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      flex-wrap: wrap;
+    }
+    .stepper-info {
+      flex: 1;
+      min-width: 220px;
+    }
+    .stepper-step-label {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .stepper-text {
+      font-size: 0.92rem;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+    .stepper-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* Pin Table */
+    .pin-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 14px;
+      font-size: 0.84rem;
+    }
+    .pin-table th, .pin-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    .pin-table th {
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .pin-table tr.wire-row {
+      cursor: pointer;
+      transition: background 0.12s;
+    }
+    .pin-table tr.wire-row:hover,
+    .pin-table tr.wire-row.active-row {
+      background: var(--accent-soft);
+    }
+    .pin-table tr.future-row {
+      opacity: 0.45;
+    }
+    .pin-chip {
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      display: inline-block;
+    }
+    .wire-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-right: 6px;
+      vertical-align: middle;
+      border: 1px solid rgba(255,255,255,0.25);
+    }
+
+    /* Simulator */
+    .sim-device {
+      background: #10151f;
+      border: 2px solid #2d394d;
+      border-radius: 18px;
+      padding: 18px;
+      color: #e8eef7;
+      box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.5);
+      transition: box-shadow 0.3s ease;
+    }
+    .sim-device.desk-dark {
+      background: #070a10;
+      border-color: #1f2a3c;
+    }
+    .sim-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: #8ea1bd;
+    }
+    .sim-state-badge {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 700;
+      background: rgba(56, 189, 248, 0.16);
+      color: #38bdf8;
+    }
+
+    /* WS2812B 8-LED Bar */
+    .neopixel-strip {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 8px;
+      padding: 12px 14px;
+      background: #171d29;
+      border: 1px solid #2d394d;
+      border-radius: 12px;
+      margin-bottom: 16px;
+    }
+    .neo-led {
+      aspect-ratio: 1;
+      border-radius: 8px;
+      background: #1f2735;
+      border: 2px solid #2f3b50;
+      transition: background-color 0.08s linear, box-shadow 0.08s linear;
+      position: relative;
+    }
+    .neo-led::after {
+      content: "";
+      position: absolute;
+      inset: 22%;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    /* TM1637 4-digit Display */
+    .tm1637-screen {
+      background: #090b0f;
+      border: 2px solid #252f40;
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .tm-digits {
+      font-family: var(--mono);
+      font-size: 2.5rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      color: #ff3b3b;
+      text-shadow: 0 0 12px rgba(255, 59, 59, 0.65);
+      line-height: 1;
+      user-select: none;
+    }
+    .tm-colon {
+      display: inline-block;
+      width: 0.55ch;
+      text-align: center;
+      transition: opacity 0.08s;
+    }
+    .tm-colon.off { opacity: 0.15; }
+
+    /* Physical Buttons */
+    .sim-buttons {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .hw-btn {
+      background: linear-gradient(180deg, #ef4444, #b91c1c);
+      color: #fff;
+      border: 2px solid #fca5a5;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #7f1d1d;
+      transition: transform 0.06s, box-shadow 0.06s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+    .hw-btn small {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      opacity: 0.88;
+      font-weight: 500;
+    }
+    .hw-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #7f1d1d;
+    }
+    .hw-btn.secondary {
+      background: linear-gradient(180deg, #334155, #1e293b);
+      border-color: #64748b;
+      box-shadow: 0 4px 0 #0f172a;
+    }
+    .hw-btn.secondary:active {
+      box-shadow: 0 1px 0 #0f172a;
+    }
+
+    /* Extra v2/v3 sensor controls */
+    .sensor-sandbox {
+      border-top: 1px dashed #2d394d;
+      margin-top: 12px;
+      padding-top: 12px;
+      display: grid;
+      gap: 10px;
+    }
+    .sensor-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.82rem;
+    }
+    .sensor-row label { color: #9db0cc; }
+    .sensor-row input[type="range"] { flex: 1; max-width: 160px; accent-color: var(--accent); }
+
+    /* Serial Monitor */
+    .serial-box {
+      margin-top: 14px;
+      background: #070a0f;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      color: #86efac;
+      height: 112px;
+      overflow-y: auto;
+    }
+    .serial-line { margin: 2px 0; }
+    .serial-controls {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .serial-controls span {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-right: 4px;
+    }
+
+    /* Bottom Two-Column Section */
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 960px) {
+      .bottom-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Checklist */
+    .checklist {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .check-item:hover { border-color: var(--accent); }
+    .check-item.done {
+      border-color: rgba(52, 211, 153, 0.4);
+      background: var(--green-soft);
+    }
+    .check-item input[type="checkbox"] {
+      margin-top: 3px;
+      width: 18px;
+      height: 18px;
+      accent-color: var(--green);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .check-title {
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+    .check-item.done .check-title {
+      text-decoration: line-through;
+      opacity: 0.75;
+    }
+    .check-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Alerts & Jumper budget */
+    .callout {
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+      font-size: 0.85rem;
+    }
+    .callout.warn {
+      background: var(--amber-soft);
+      border-color: rgba(251, 191, 36, 0.45);
+    }
+    .callout.danger {
+      background: var(--red-soft);
+      border-color: rgba(248, 113, 113, 0.45);
+    }
+    .callout.info {
+      background: var(--accent-soft);
+      border-color: rgba(56, 189, 248, 0.4);
+    }
+    .callout strong { display: block; margin-bottom: 3px; }
+
+    .budget-bar {
+      margin: 8px 0 6px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--border);
+      overflow: hidden;
+    }
+    .budget-fill {
+      height: 100%;
+      background: var(--accent);
+      transition: width 0.25s ease, background 0.25s ease;
+    }
+    .budget-fill.tight { background: var(--amber); }
+    .budget-fill.over { background: var(--red); }
+
+    details.faq {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      background: var(--bg-elev);
+      margin-bottom: 8px;
+      font-size: 0.84rem;
+    }
+    details.faq summary {
+      cursor: pointer;
+      font-weight: 600;
+    }
+    details.faq p {
+      margin: 8px 0 0;
+      color: var(--muted);
+    }
+
+    code {
+      font-family: var(--mono);
+      font-size: 0.85em;
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: rgba(148, 163, 184, 0.16);
+    }
+
+    .buzzer-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #1e293b;
+      color: #94a3b8;
+      transition: background 0.08s, color 0.08s;
+    }
+    .buzzer-indicator.ringing {
+      background: #fbbf24;
+      color: #111827;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- HEADER -->
+    <header>
+      <div class="brand">
+        <h1>
+          🤖 Desk Buddy — Guía Interactiva
+          <span class="badge">Arduino Uno R3</span>
+        </h1>
+        <p>Mapa visual de armado paso a paso, diagrama de cables por etapa y simulador en vivo de <code>desk-buddy-v1.ino</code>.</p>
+      </div>
+      <div class="header-actions">
+        <div class="progress-pill" title="Progreso guardado automáticamente en este navegador">
+          <span>Avance total:</span>
+          <div class="progress-track"><div class="progress-fill" id="globalProgressFill"></div></div>
+          <strong id="globalProgressPct">0%</strong>
+        </div>
+        <button class="btn" id="themeToggle" type="button">☀️ Tema claro</button>
+        <button class="btn btn-danger" id="resetProgressBtn" type="button">↺ Reiniciar checklist</button>
+      </div>
+    </header>
+
+    <!-- STAGE SELECTOR -->
+    <section class="stage-grid" id="stageSelector" aria-label="Selector de etapa">
+      <button class="stage-card" data-stage="0" type="button">
+        <div class="stage-top">
+          <span class="stage-tag">ETAPA v0</span>
+          <span class="stage-count" id="count-0">0/0</span>
+        </div>
+        <div class="stage-title">Prueba de placa</div>
+        <div class="stage-desc">Validar USB, Arduino IDE, <code>blink-test</code> y librerías base.</div>
+      </button>
+
+      <button class="stage-card active" data-stage="1" type="button">
+        <div class="stage-top">
+          <span class="stage-tag">ETAPA v1</span>
+          <span class="stage-count" id="count-1">0/0</span>
+        </div>
+        <div class="stage-title">Núcleo Pomodoro</div>
+        <div class="stage-desc">Display <code>TM1637</code> + Barra <code>WS2812B</code> + Buzzer + 2 pulsadores.</div>
+      </button>
+
+      <button class="stage-card" data-stage="2" type="button">
+        <div class="stage-top">
+          <span class="stage-tag">ETAPA v2</span>
+          <span class="stage-count" id="count-2">0/0</span>
+        </div>
+        <div class="stage-title">Gestos sin contacto</div>
+        <div class="stage-desc">Sumar Sensor IR <code>FC-51</code> en <code>D9</code> para saludar y silenciar.</div>
+      </button>
+
+      <button class="stage-card" data-stage="3" type="button">
+        <div class="stage-top">
+          <span class="stage-tag">ETAPA v3</span>
+          <span class="stage-count" id="count-3">0/0</span>
+        </div>
+        <div class="stage-title">Luz inteligente</div>
+        <div class="stage-desc">Sumar LDR <code>GL5528</code> + Potenciómetro + 3er pulsador de modo.</div>
+      </button>
+    </section>
+
+    <!-- MAIN GRID: WIRING DIAGRAM + LIVE SIMULATOR -->
+    <section class="main-grid">
+      <!-- LEFT: WIRING DIAGRAM & PINOUT -->
+      <div class="panel">
+        <div class="panel-head">
+          <h2>🔌 Diagrama de Conexiones (<span id="stageLabelHead">Etapa v1</span>)</h2>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn" id="showAllWiresBtn" type="button">Ver todos los cables</button>
+            <button class="btn btn-primary" id="startGuideBtn" type="button">▶ Cablear 1 por 1</button>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div class="diagram-box">
+            <svg viewBox="0 0 820 460" xmlns="http://www.w3.org/2000/svg" id="wiringSvg" aria-label="Diagrama de conexiones de Arduino Uno y módulos">
+              <!-- Subtle grid -->
+              <defs>
+                <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+                  <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#162030" stroke-width="1"/>
+                </pattern>
+              </defs>
+              <rect width="820" height="460" fill="url(#grid)" rx="8"/>
+
+              <!-- ==================== WIRES (drawn under components) ==================== -->
+              <g id="wiresLayer">
+                <!-- Power rails from Arduino 5V/GND to Breadboard -->
+                <path class="wire-path" data-wire="pwr5v" data-stage="1" d="M 275 342 L 245 342 L 245 415 L 485 415" stroke="#ef4444" stroke-width="3.2"/>
+                <path class="wire-path" data-wire="pwrgnd" data-stage="1" d="M 275 362 L 230 362 L 230 432 L 485 432" stroke="#94a3b8" stroke-width="3.2"/>
+
+                <!-- D2 -> Pulsador PLAY -->
+                <path class="wire-path" data-wire="btnPlay" data-stage="1" d="M 455 150 L 505 150 L 505 64 L 585 64" stroke="#f97316" stroke-width="3"/>
+                <!-- D3 -> Pulsador RESET -->
+                <path class="wire-path" data-wire="btnReset" data-stage="1" d="M 455 174 L 518 174 L 518 106 L 585 106" stroke="#fb923c" stroke-width="3"/>
+
+                <!-- D4 -> TM1637 CLK -->
+                <path class="wire-path" data-wire="tmClk" data-stage="1" d="M 455 198 L 535 198 L 535 182 L 585 182" stroke="#38bdf8" stroke-width="3"/>
+                <!-- D5 -> TM1637 DIO -->
+                <path class="wire-path" data-wire="tmDio" data-stage="1" d="M 455 222 L 548 222 L 548 206 L 585 206" stroke="#0ea5e9" stroke-width="3"/>
+
+                <!-- D6 -> Resistor 330 -> WS2812B DIN -->
+                <path class="wire-path" data-wire="wsDin" data-stage="1" d="M 455 246 L 505 246 L 505 278 L 585 278" stroke="#22c55e" stroke-width="3.2"/>
+
+                <!-- D8 -> Buzzer S -->
+                <path class="wire-path" data-wire="buzzer" data-stage="1" d="M 455 294 L 525 294 L 525 352 L 585 352" stroke="#eab308" stroke-width="3"/>
+
+                <!-- D9 -> IR OUT (v2) -->
+                <path class="wire-path" data-wire="irOut" data-stage="2" d="M 455 318 L 495 318 L 495 390 L 585 390" stroke="#e879f9" stroke-width="3" stroke-dasharray="7 4"/>
+
+                <!-- D7 -> Pulsador MODO (v3) -->
+                <path class="wire-path" data-wire="btnModo" data-stage="3" d="M 455 270 L 480 270 L 480 142 L 585 142" stroke="#c084fc" stroke-width="2.8" stroke-dasharray="5 4"/>
+
+                <!-- A0 -> Potenciometro (v3) -->
+                <path class="wire-path" data-wire="potA0" data-stage="3" d="M 275 242 L 210 242 L 210 112 L 190 112" stroke="#2dd4bf" stroke-width="3" stroke-dasharray="6 4"/>
+
+                <!-- A1 -> LDR Divisor (v3) -->
+                <path class="wire-path" data-wire="ldrA1" data-stage="3" d="M 275 266 L 222 266 L 222 260 L 190 260" stroke="#facc15" stroke-width="3" stroke-dasharray="6 4"/>
+              </g>
+
+              <!-- ==================== ARDUINO UNO R3 (CENTER) ==================== -->
+              <g id="arduinoBoard">
+                <rect x="275" y="102" width="180" height="288" rx="14" fill="#0f3d56" stroke="#2286b5" stroke-width="2.5"/>
+                <!-- USB port -->
+                <rect x="302" y="88" width="44" height="26" rx="4" fill="#94a3b8" stroke="#cbd5e1" stroke-width="1.5"/>
+                <text x="324" y="105" text-anchor="middle" fill="#0f172a" font-family="monospace" font-size="9" font-weight="bold">USB</text>
+                <!-- Power jack -->
+                <rect x="394" y="92" width="32" height="22" rx="3" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+                <!-- Label -->
+                <text x="365" y="142" text-anchor="middle" fill="#e0f2fe" font-family="sans-serif" font-size="14" font-weight="bold">ARDUINO</text>
+                <text x="365" y="159" text-anchor="middle" fill="#7dd3fc" font-family="monospace" font-size="11">UNO R3</text>
+                <!-- MCU DIP -->
+                <rect x="336" y="190" width="58" height="118" rx="4" fill="#111827" stroke="#475569" stroke-width="1.5"/>
+                <text x="365" y="253" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="9" transform="rotate(-90 365 253)">ATmega328P</text>
+
+                <!-- Left pins (Analog & Power) -->
+                <g font-family="monospace" font-size="10" fill="#e2e8f0">
+                  <circle cx="275" cy="242" r="4.5" fill="#2dd4bf"/><text x="285" y="246">A0</text>
+                  <circle cx="275" cy="266" r="4.5" fill="#facc15"/><text x="285" y="270">A1</text>
+                  <circle cx="275" cy="342" r="4.5" fill="#ef4444"/><text x="285" y="346" fill="#fca5a5">5V</text>
+                  <circle cx="275" cy="362" r="4.5" fill="#94a3b8"/><text x="285" y="366" fill="#cbd5e1">GND</text>
+                </g>
+
+                <!-- Right pins (Digital D2..D9) -->
+                <g font-family="monospace" font-size="10" fill="#e2e8f0" text-anchor="end">
+                  <circle cx="455" cy="150" r="4.5" fill="#f97316"/><text x="444" y="154">D2</text>
+                  <circle cx="455" cy="174" r="4.5" fill="#fb923c"/><text x="444" y="178">D3</text>
+                  <circle cx="455" cy="198" r="4.5" fill="#38bdf8"/><text x="444" y="202">D4</text>
+                  <circle cx="455" cy="222" r="4.5" fill="#0ea5e9"/><text x="444" y="226">D5</text>
+                  <circle cx="455" cy="246" r="4.5" fill="#22c55e"/><text x="444" y="250">D6</text>
+                  <circle cx="455" cy="270" r="4.5" fill="#c084fc"/><text x="444" y="274">D7</text>
+                  <circle cx="455" cy="294" r="4.5" fill="#eab308"/><text x="444" y="298">D8</text>
+                  <circle cx="455" cy="318" r="4.5" fill="#e879f9"/><text x="444" y="322">D9</text>
+                </g>
+              </g>
+
+              <!-- ==================== BREADBOARD RAILS (BOTTOM) ==================== -->
+              <g class="comp-node" data-comp="proto" data-stage="1">
+                <rect class="frame" x="275" y="402" width="215" height="44" rx="8" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+                <line x1="285" y1="415" x2="375" y2="415" stroke="#ef4444" stroke-width="2.5"/>
+                <line x1="390" y1="415" x2="480" y2="415" stroke="#ef4444" stroke-width="2.5"/>
+                <line x1="285" y1="432" x2="375" y2="432" stroke="#60a5fa" stroke-width="2.5"/>
+                <line x1="390" y1="432" x2="480" y2="432" stroke="#60a5fa" stroke-width="2.5"/>
+                <text x="382" y="427" text-anchor="middle" fill="#fbbf24" font-family="monospace" font-size="9" font-weight="bold">⚡30</text>
+                <text x="382" y="443" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="8.5">Protoboard MP-830A (rieles partidos en fila 30)</text>
+              </g>
+
+              <!-- ==================== RIGHT MODULES ==================== -->
+              <!-- Pulsadores (v1 + v3) -->
+              <g class="comp-node" data-comp="buttons" data-stage="1">
+                <rect class="frame" x="585" y="44" width="212" height="114" rx="10" fill="#172030" stroke="#475569" stroke-width="1.5"/>
+                <text x="598" y="64" fill="#f8fafc" font-family="sans-serif" font-size="11.5" font-weight="bold">Pulsadores (INPUT_PULLUP)</text>
+                <circle cx="606" cy="83" r="7" fill="#ef4444" stroke="#fca5a5"/>
+                <text x="620" y="87" fill="#e2e8f0" font-family="monospace" font-size="10">D2 → PLAY/PAUSA → GND</text>
+                <circle cx="606" cy="108" r="7" fill="#ef4444" stroke="#fca5a5"/>
+                <text x="620" y="112" fill="#e2e8f0" font-family="monospace" font-size="10">D3 → RESET/PRESET → GND</text>
+                <circle cx="606" cy="135" r="7" fill="#a855f7" stroke="#e9d5ff"/>
+                <text x="620" y="139" fill="#c4b5fd" font-family="monospace" font-size="10">D7 → MODO (v3) → GND</text>
+              </g>
+
+              <!-- TM1637 Display (v1) -->
+              <g class="comp-node" data-comp="tm1637" data-stage="1">
+                <rect class="frame" x="585" y="168" width="212" height="66" rx="10" fill="#172030" stroke="#0284c7" stroke-width="1.5"/>
+                <rect x="688" y="178" width="98" height="36" rx="6" fill="#090c12" stroke="#334155"/>
+                <text x="737" y="203" text-anchor="middle" fill="#ff4d4d" font-family="monospace" font-size="19" font-weight="bold">25:00</text>
+                <text x="598" y="187" fill="#7dd3fc" font-family="sans-serif" font-size="11.5" font-weight="bold">TM1637</text>
+                <text x="598" y="203" fill="#cbd5e1" font-family="monospace" font-size="9.5">CLK→D4 · DIO→D5</text>
+                <text x="598" y="218" fill="#94a3b8" font-family="monospace" font-size="9">VCC→5V · GND→GND</text>
+              </g>
+
+              <!-- WS2812B Stick + 330 Ohm Resistor (v1) -->
+              <g class="comp-node" data-comp="ws2812b" data-stage="1">
+                <!-- Inline resistor badge on wire -->
+                <rect x="520" y="268" width="52" height="20" rx="5" fill="#78350f" stroke="#fbbf24" stroke-width="1.5"/>
+                <text x="546" y="281" text-anchor="middle" fill="#fef3c7" font-family="monospace" font-size="9.5" font-weight="bold">330 Ω</text>
+
+                <rect class="frame" x="585" y="246" width="212" height="72" rx="10" fill="#172030" stroke="#22c55e" stroke-width="1.5"/>
+                <text x="598" y="265" fill="#86efac" font-family="sans-serif" font-size="11.5" font-weight="bold">Barra WS2812B (8 RGB)</text>
+                <text x="598" y="280" fill="#cbd5e1" font-family="monospace" font-size="9.5">DIN (lado entrada!) ← R 330Ω ← D6</text>
+                <!-- 8 little LED squares -->
+                <g transform="translate(598, 290)">
+                  <rect x="0" y="0" width="16" height="16" rx="3" fill="#fb923c"/>
+                  <rect x="23" y="0" width="16" height="16" rx="3" fill="#fb923c"/>
+                  <rect x="46" y="0" width="16" height="16" rx="3" fill="#fb923c"/>
+                  <rect x="69" y="0" width="16" height="16" rx="3" fill="#facc15"/>
+                  <rect x="92" y="0" width="16" height="16" rx="3" fill="#34d399"/>
+                  <rect x="115" y="0" width="16" height="16" rx="3" fill="#38bdf8"/>
+                  <rect x="138" y="0" width="16" height="16" rx="3" fill="#38bdf8"/>
+                  <rect x="161" y="0" width="16" height="16" rx="3" fill="#334155"/>
+                </g>
+              </g>
+
+              <!-- Buzzer KY-012 (v1) -->
+              <g class="comp-node" data-comp="buzzer" data-stage="1">
+                <rect class="frame" x="585" y="328" width="212" height="46" rx="10" fill="#172030" stroke="#eab308" stroke-width="1.5"/>
+                <circle cx="772" cy="351" r="14" fill="#0f172a" stroke="#eab308" stroke-width="2"/>
+                <circle cx="772" cy="351" r="4" fill="#eab308"/>
+                <text x="598" y="347" fill="#fde047" font-family="sans-serif" font-size="11.5" font-weight="bold">Buzzer Activo KY-012</text>
+                <text x="598" y="363" fill="#cbd5e1" font-family="monospace" font-size="9.5">S → D8 · (−) → GND</text>
+              </g>
+
+              <!-- Sensor IR FC-51 (v2) -->
+              <g class="comp-node" data-comp="ir" data-stage="2">
+                <rect class="frame" x="585" y="384" width="212" height="58" rx="10" fill="#1e1630" stroke="#e879f9" stroke-width="1.5"/>
+                <text x="598" y="403" fill="#f0abfc" font-family="sans-serif" font-size="11.5" font-weight="bold">Sensor IR FC-51 (Etapa v2)</text>
+                <text x="598" y="419" fill="#e2e8f0" font-family="monospace" font-size="9.5">OUT → D9 (LOW al pasar mano)</text>
+                <text x="598" y="433" fill="#94a3b8" font-family="monospace" font-size="9">VCC → 5V · GND → GND</text>
+              </g>
+
+              <!-- ==================== LEFT MODULES (v3) ==================== -->
+              <!-- Potenciometro (v3) -->
+              <g class="comp-node" data-comp="pot" data-stage="3">
+                <rect class="frame" x="22" y="72" width="168" height="96" rx="10" fill="#13252c" stroke="#2dd4bf" stroke-width="1.5"/>
+                <circle cx="152" cy="118" r="22" fill="#0f172a" stroke="#2dd4bf" stroke-width="2"/>
+                <line x1="152" y1="118" x2="166" y2="104" stroke="#5eead4" stroke-width="3" stroke-linecap="round"/>
+                <text x="34" y="94" fill="#5eead4" font-family="sans-serif" font-size="11.5" font-weight="bold">Potenciómetro</text>
+                <text x="34" y="110" fill="#99f6e4" font-family="monospace" font-size="9">Etapa v3 (Brillo)</text>
+                <text x="34" y="130" fill="#cbd5e1" font-family="monospace" font-size="9">Centro → A0</text>
+                <text x="34" y="144" fill="#94a3b8" font-family="monospace" font-size="9">Extremos → 5V/GND</text>
+              </g>
+
+              <!-- LDR GL5528 (v3) -->
+              <g class="comp-node" data-comp="ldr" data-stage="3">
+                <rect class="frame" x="22" y="218" width="168" height="104" rx="10" fill="#262012" stroke="#facc15" stroke-width="1.5"/>
+                <text x="34" y="240" fill="#fde047" font-family="sans-serif" font-size="11.5" font-weight="bold">LDR GL5528</text>
+                <text x="34" y="256" fill="#fef08a" font-family="monospace" font-size="9">Etapa v3 (Luz auto)</text>
+                <text x="34" y="278" fill="#cbd5e1" font-family="monospace" font-size="9">5V → LDR → punto A1</text>
+                <text x="34" y="294" fill="#cbd5e1" font-family="monospace" font-size="9">punto A1 → R 10kΩ → GND</text>
+                <text x="34" y="311" fill="#94a3b8" font-family="sans-serif" font-size="8.5">Divisor de tensión en protoboard</text>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Step-by-step wiring guide bar -->
+          <div class="stepper-bar" id="stepperBar">
+            <div class="stepper-info">
+              <div class="stepper-step-label" id="stepperLabel">Modo vista general</div>
+              <div class="stepper-text" id="stepperText">Tocá cualquier módulo o fila de la tabla para resaltar su cable exacto.</div>
+              <div class="stepper-note" id="stepperNote">También podés usar "Cablear 1 por 1" para ir guiado cable por cable.</div>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button class="btn" id="prevWireBtn" type="button">← Anterior</button>
+              <button class="btn btn-primary" id="nextWireBtn" type="button">Siguiente →</button>
+            </div>
+          </div>
+
+          <!-- Pin Table -->
+          <table class="pin-table" aria-label="Tabla de pines">
+            <thead>
+              <tr>
+                <th>Etapa</th>
+                <th>Pin Arduino</th>
+                <th>Conexión</th>
+                <th>Nota clave</th>
+              </tr>
+            </thead>
+            <tbody id="pinTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- RIGHT: LIVE INTERACTIVE SIMULATOR -->
+      <div class="panel">
+        <div class="panel-head">
+          <h2>🕹️ Simulador en vivo (Desk Buddy)</h2>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span class="buzzer-indicator" id="buzzerBadge">🔇 Buzzer</span>
+            <button class="btn" id="soundToggleBtn" type="button" title="Activar/desactivar sonido del buzzer en el navegador">🔈 Audio OFF</button>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div class="sim-device" id="simDevice">
+            <div class="sim-header">
+              <span>DESK BUDDY · <strong id="simPresetLabel">Demo 10s/5s</strong></span>
+              <span class="sim-state-badge" id="simStateBadge">REPOSO</span>
+            </div>
+
+            <!-- 8-LED WS2812B -->
+            <div class="neopixel-strip" id="neoStrip" aria-label="Barra simulada de 8 LEDs WS2812B">
+              <div class="neo-led"></div>
+              <div class="neo-led"></div>
+              <div class="neo-led"></div>
+              <div class="neo-led"></div>
+              <div class="neo-led"></div>
+              <div class="neo-led"></div>
+              <div class="neo-led"></div>
+              <div class="neo-led"></div>
+            </div>
+
+            <!-- 4-digit TM1637 -->
+            <div class="tm1637-screen" aria-label="Display simulado TM1637">
+              <div class="tm-digits" id="tmDigits">00<span class="tm-colon" id="tmColon">:</span>10</div>
+            </div>
+
+            <!-- Physical Buttons -->
+            <div class="sim-buttons">
+              <button class="hw-btn" id="simPlayBtn" type="button">
+                ▶ PLAY / PAUSA
+                <small>Pulsador D2 (tecla p)</small>
+              </button>
+              <button class="hw-btn" id="simResetBtn" type="button">
+                ↺ RESET / PRESET
+                <small>Pulsador D3 (tecla r)</small>
+              </button>
+            </div>
+
+            <!-- Preview controls for v2 & v3 -->
+            <div class="sensor-sandbox">
+              <div class="sensor-row">
+                <label>👋 <strong>v2 Sensor IR (D9):</strong> gesto sin contacto</label>
+                <button class="btn" id="simIrBtn" type="button">Pasar mano</button>
+              </div>
+              <div class="sensor-row">
+                <label for="simLightRange">🌤️ <strong>v3 LDR (A1):</strong> luz ambiente</label>
+                <input id="simLightRange" type="range" min="0" max="100" value="75" />
+                <span id="simLightVal" style="font-family:var(--mono); width:36px; text-align:right;">75%</span>
+              </div>
+              <div class="sensor-row">
+                <label for="simPotRange">🎛️ <strong>v3 Pot (A0):</strong> brillo luz</label>
+                <input id="simPotRange" type="range" min="15" max="100" value="65" />
+                <span id="simPotVal" style="font-family:var(--mono); width:36px; text-align:right;">65%</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Simulated Serial Monitor -->
+          <div class="serial-box" id="serialLog" aria-live="polite"></div>
+          <div class="serial-controls">
+            <span>Monitor Serie (9600):</span>
+            <button class="btn" data-serial="p" type="button">Enviar <code>p</code></button>
+            <button class="btn" data-serial="r" type="button">Enviar <code>r</code></button>
+            <button class="btn" data-serial="s" type="button">Enviar <code>s</code></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOTTOM GRID: CHECKLIST + SAFETY/JUMPER BUDGET/FAQ -->
+    <section class="bottom-grid">
+      <!-- CHECKLIST FOR SELECTED STAGE -->
+      <div class="panel">
+        <div class="panel-head">
+          <h2>✅ Checklist — <span id="checklistStageTitle">Etapa v1</span></h2>
+          <span class="badge" id="checklistStageBadge">0 / 0 hechos</span>
+        </div>
+        <div class="panel-body">
+          <ul class="checklist" id="checklistContainer"></ul>
+        </div>
+      </div>
+
+      <!-- HARDWARE SAFETY, JUMPER BUDGET & TROUBLESHOOTING -->
+      <div class="panel">
+        <div class="panel-head">
+          <h2>🛡️ Cuidados, Cables y Solución Rápida</h2>
+        </div>
+        <div class="panel-body">
+          <!-- Jumper M-H budget -->
+          <div class="callout info" id="jumperBudgetBox">
+            <strong>Presupuesto de jumpers Macho–Hembra (tenés ~10)</strong>
+            <div class="budget-bar"><div class="budget-fill" id="budgetFill"></div></div>
+            <span id="budgetText"></span>
+          </div>
+
+          <div class="callout danger">
+            <strong>⚠️ 3 cosas que nunca hay que olvidar</strong>
+            1) La barra <code>WS2812B</code> entra por <strong><code>DIN</code></strong> (no <code>DOUT</code>) y lleva resistencia de <code>330 Ω</code>.<br/>
+            2) En tu protoboard <strong>MP-830A</strong>, los rieles <code>+</code>/<code>-</code> están <strong>partidos en la fila 30</strong>: usá solo la primera mitad o puentealos.<br/>
+            3) En v3, nunca conectes la pata <strong>central</strong> del potenciómetro a <code>5V</code> o <code>GND</code> (causa cortocircuito al llegar al tope).
+          </div>
+
+          <div class="callout warn">
+            <strong>🧪 Tip con tu tester DT9205 (antes de Etapa v3)</strong>
+            Medí el potenciómetro (extremo a extremo) y las 2 tiras de resistencias sin confirmar (<code>21k</code>/<code>14k</code>) en escala de ohmios (Ω) para elegir la mejor resistencia fija (ideal <code>10 kΩ</code>) del divisor de la LDR.
+          </div>
+
+          <details class="faq">
+            <summary>La barra WS2812B no enciende o no tiene pines soldados</summary>
+            <p>Revisá el reverso: muchas barras vienen con pads planos sin pines header soldados. Si ya tiene pines, verificá que estés conectado al lado <code>DIN</code>, que compartas <code>GND</code> con el Arduino y que la librería <code>Adafruit NeoPixel</code> esté instalada.</p>
+          </details>
+          <details class="faq">
+            <summary>Todavía no conecté los pulsadores PBS-110, ¿puedo probar igual?</summary>
+            <p>¡Sí! Cargá <code>desk-buddy-v1.ino</code>, abrí el Monitor Serie en Arduino IDE a <code>9600</code> baudios y mandá <code>r</code> (cambia al preset <code>Demo 10s/5s</code>) y <code>p</code> (arranca el Pomodoro). Así validás display, barra LED y buzzer primero.</p>
+          </details>
+          <details class="faq">
+            <summary>Al compilar dice "TM1637Display.h: No such file or directory"</summary>
+            <p>En Arduino IDE abrí el Gestor de Librerías (<code>Ctrl + Shift + I</code>), buscá <strong>TM1637</strong> (autor: <em>Avishay Orpaz</em>) e instalala. Hacé lo mismo con <strong>Adafruit NeoPixel</strong>.</p>
+          </details>
+          <details class="faq">
+            <summary>El buzzer KY-012 suena muy fuerte o no suena</summary>
+            <p>Confirmá que <code>S</code> vaya a <code>D8</code> y <code>-</code> a <code>GND</code>. Si el volumen te resulta muy alto en el escritorio, podés intercalar una resistencia de <code>100 Ω</code> en serie con el pin <code>S</code> (o tapar parcialmente el orificio con cinta).</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // =========================================================================
+    // DATA MODEL: STAGES, WIRING STEPS, CHECKLISTS & JUMPER BUDGET
+    // =========================================================================
+    const STAGES = [
+      {
+        id: 0,
+        tag: "Etapa v0",
+        title: "Prueba inicial de placa y entorno",
+        mhJumpers: 0,
+        mhNote: "0 jumpers M–H necesarios: solo cable USB azul conectado a la PC.",
+        checklist: [
+          { id: "v0-1", title: "Conectar Arduino Uno R3 con el cable USB azul", sub: "Verificar que el LED verde ON de la placa encienda." },
+          { id: "v0-2", title: "Seleccionar placa y puerto COM en Arduino IDE", sub: "Herramientas → Placa: Arduino Uno → elegir el puerto COM detectado." },
+          { id: "v0-3", title: "Cargar sketches/01-basicos/blink-test/blink-test.ino", sub: "Confirmar que parpadea el LED integrado (L) y aparecen logs en Monitor Serie a 9600." },
+          { id: "v0-4", title: "Instalar librerías TM1637 y Adafruit NeoPixel", sub: "Desde el Gestor de Librerías: TM1637 (Avishay Orpaz) y Adafruit NeoPixel." }
+        ]
+      },
+      {
+        id: 1,
+        tag: "Etapa v1",
+        title: "Núcleo Pomodoro (Display + RGB + Buzzer + Botones)",
+        mhJumpers: 8,
+        mhNote: "Usa ~6 a 9 jumpers M–H (4 TM1637 + 2 Buzzer + 0..3 WS2812B según si encaja en protoboard). Entra en tus ~10 M–H.",
+        checklist: [
+          { id: "v1-1", title: "Energizar rieles + y − de la protoboard (antes de fila 30)", sub: "Unir 5V del Arduino al riel rojo (+) y GND al riel azul/negro (−) con Arduino desenchufado." },
+          { id: "v1-2", title: "Conectar Display TM1637 (CLK → D4, DIO → D5)", sub: "Alimentar VCC al riel 5V y GND al riel GND." },
+          { id: "v1-3", title: "Conectar Barra WS2812B (D6 → R 330 Ω → DIN)", sub: "Chequear que entrás por el lado DIN (no DOUT) y conectar 5V/GND." },
+          { id: "v1-4", title: "Conectar Buzzer activo KY-012 (S → D8, − → GND)", sub: "Mantener el pin central libre o a 5V solo si tu placa lo pide." },
+          { id: "v1-5", title: "Cargar desk-buddy-v1.ino y probar por Monitor Serie", sub: "Ver saludo 'HI', doble pitido y probar teclas 'r' (preset Demo 10s/5s) y 'p' (iniciar)." },
+          { id: "v1-6", title: "Conectar los 2 pulsadores (PLAY → D2, RESET → D3)", sub: "La otra pata de cada botón va directa a GND (usan INPUT_PULLUP interno)." }
+        ]
+      },
+      {
+        id: 2,
+        tag: "Etapa v2",
+        title: "Gestos sin contacto con Sensor IR (FC-51)",
+        mhJumpers: 10,
+        mhNote: "Suma 3 jumpers M–H para el Sensor IR (~9 a 11 M–H totales). Si quedás justo, conectá la WS2812B sobre la protoboard con M–M.",
+        checklist: [
+          { id: "v2-1", title: "Cablear Sensor IR FC-51 (OUT → D9, VCC → 5V, GND → GND)", sub: "Colocarlo mirando hacia adelante en el frente del Desk Buddy." },
+          { id: "v2-2", title: "Calibrar distancia con el potenciómetro azul del módulo IR", sub: "Girar suavemente hasta que el LED de detección encienda al pasar la mano a ~8–12 cm." },
+          { id: "v2-3", title: "Integrar gesto IR en el código (v2)", sub: "Pasar la mano en ALARMA silencia e inicia descanso; en REPOSO hace saludo 'HI'." }
+        ]
+      },
+      {
+        id: 3,
+        tag: "Etapa v3",
+        title: "Luz de escritorio automática (LDR + Potenciómetro)",
+        mhJumpers: 12,
+        mhNote: "El potenciómetro suma 3 M–H (~12 M–H totales si dejás todo junto). La LDR y resistencia van en protoboard con M–M.",
+        checklist: [
+          { id: "v3-1", title: "Medir potenciómetro y resistencias pendientes con el tester DT9205", sub: "Confirmar valor del pot y ubicar una resistencia fija cercana a 10 kΩ para el divisor de la LDR." },
+          { id: "v3-2", title: "Armar divisor de tensión LDR GL5528 en A1", sub: "5V → LDR → nodo A1 → resistencia fija (10 kΩ) → GND." },
+          { id: "v3-3", title: "Conectar Potenciómetro en A0 y 3er pulsador MODO en D7", sub: "Extremos del pot a 5V y GND, pata central a A0. Pulsador MODO entre D7 y GND." },
+          { id: "v3-4", title: "Calibrar umbral día/noche y brillo cálido en WS2812B", sub: "Probar tapando la LDR para que encienda luz cálida regulada por la perilla." }
+        ]
+      }
+    ];
+
+    const WIRES = [
+      { id: "pwr5v",   stage: 1, comp: "proto",   pin: "5V",  color: "#ef4444", label: "5V → Riel rojo (+) protoboard",       note: "Alimentación común (usar solo filas 1..30 de la MP-830A)." },
+      { id: "pwrgnd",  stage: 1, comp: "proto",   pin: "GND", color: "#94a3b8", label: "GND → Riel azul/negro (−) protoboard", note: "Tierra común para todos los módulos y botones." },
+      { id: "tmClk",   stage: 1, comp: "tm1637",  pin: "D4",  color: "#38bdf8", label: "D4 → TM1637 CLK (+ VCC/GND a rieles)", note: "Señal de reloj del display de 4 dígitos." },
+      { id: "tmDio",   stage: 1, comp: "tm1637",  pin: "D5",  color: "#0ea5e9", label: "D5 → TM1637 DIO",                     note: "Señal de datos del display (no es I2C, usa pines digitales)." },
+      { id: "wsDin",   stage: 1, comp: "ws2812b", pin: "D6",  color: "#22c55e", label: "D6 → Resistencia 330 Ω → WS2812B DIN", note: "Entrar siempre por DIN. Conectar 5V y GND a rieles." },
+      { id: "buzzer",  stage: 1, comp: "buzzer",  pin: "D8",  color: "#eab308", label: "D8 → Buzzer KY-012 pin S (− a GND)",  note: "Buzzer activo: suena con HIGH/LOW sin tone()." },
+      { id: "btnPlay", stage: 1, comp: "buttons", pin: "D2",  color: "#f97316", label: "D2 → Pulsador PLAY/PAUSA → GND",      note: "Usa INPUT_PULLUP interno: presionado = LOW." },
+      { id: "btnReset",stage: 1, comp: "buttons", pin: "D3",  color: "#fb923c", label: "D3 → Pulsador RESET/PRESET → GND",    note: "En REPOSO cambia preset; corriendo resetea." },
+      { id: "irOut",   stage: 2, comp: "ir",      pin: "D9",  color: "#e879f9", label: "D9 → Sensor IR FC-51 OUT (+5V/GND)",  note: "Etapa v2: entrega LOW al pasar la mano frente al sensor." },
+      { id: "btnModo", stage: 3, comp: "buttons", pin: "D7",  color: "#c084fc", label: "D7 → Pulsador MODO → GND",            note: "Etapa v3: alterna Modo Pomodoro / Modo Luz Auto." },
+      { id: "potA0",   stage: 3, comp: "pot",     pin: "A0",  color: "#2dd4bf", label: "A0 → Potenciómetro pata central",     note: "Etapa v3: extremos a 5V y GND. Regula brillo de luz." },
+      { id: "ldrA1",   stage: 3, comp: "ldr",     pin: "A1",  color: "#facc15", label: "A1 → Punto medio LDR + R 10 kΩ",      note: "Etapa v3: 5V → LDR → A1 → R 10 kΩ → GND." }
+    ];
+
+    // =========================================================================
+    // STATE & PERSISTENCE
+    // =========================================================================
+    const STORAGE_KEY = "arduino_lab_desk_buddy_v1";
+    let state = {
+      stage: 1,
+      activeWireIdx: -1, // -1 = show all for stage
+      checked: {},
+      theme: "dark"
+    };
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+      if (saved && typeof saved === "object") {
+        state = { ...state, ...saved };
+      }
+    } catch (_) {}
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          stage: state.stage,
+          checked: state.checked,
+          theme: state.theme
+        }));
+      } catch (_) {}
+    }
+
+    // =========================================================================
+    // THEME
+    // =========================================================================
+    function applyTheme() {
+      document.documentElement.setAttribute("data-theme", state.theme);
+      document.getElementById("themeToggle").textContent =
+        state.theme === "dark" ? "☀️ Tema claro" : "🌙 Tema oscuro";
+    }
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      applyTheme();
+      saveState();
+    });
+
+    // =========================================================================
+    // RENDER STAGE, WIRING DIAGRAM, TABLE, CHECKLIST & BUDGET
+    // =========================================================================
+    function getWiresForStage(stageNum) {
+      return WIRES.filter(w => w.stage <= stageNum);
+    }
+
+    function updateProgressUI() {
+      let totalAll = 0;
+      let doneAll = 0;
+      STAGES.forEach(s => {
+        const done = s.checklist.filter(item => !!state.checked[item.id]).length;
+        const total = s.checklist.length;
+        totalAll += total;
+        doneAll += done;
+        const el = document.getElementById(`count-${s.id}`);
+        if (el) el.textContent = `${done}/${total}`;
+      });
+      const pct = totalAll ? Math.round((doneAll / totalAll) * 100) : 0;
+      document.getElementById("globalProgressFill").style.width = `${pct}%`;
+      document.getElementById("globalProgressPct").textContent = `${pct}%`;
+
+      const cur = STAGES[state.stage];
+      const curDone = cur.checklist.filter(item => !!state.checked[item.id]).length;
+      document.getElementById("checklistStageBadge").textContent = `${curDone} / ${cur.checklist.length} hechos`;
+    }
+
+    function renderWiring() {
+      const stageNum = state.stage;
+      const stageWires = getWiresForStage(stageNum);
+      const selectedWire = state.activeWireIdx >= 0 ? stageWires[state.activeWireIdx] : null;
+
+      // Update SVG components visibility by stage
+      document.querySelectorAll(".comp-node").forEach(node => {
+        const cStage = Number(node.dataset.stage);
+        const isFuture = stageNum === 0 || cStage > stageNum;
+        node.classList.toggle("future", isFuture);
+        const isSelected = selectedWire && node.dataset.comp === selectedWire.comp;
+        node.classList.toggle("selected", !!isSelected);
+      });
+
+      // Update SVG wires
+      document.querySelectorAll(".wire-path").forEach(path => {
+        const wStage = Number(path.dataset.stage);
+        const inStage = stageNum > 0 && wStage <= stageNum;
+        path.classList.remove("dimmed", "highlighted");
+        if (!inStage) {
+          path.classList.add("dimmed");
+        } else if (selectedWire) {
+          if (path.dataset.wire === selectedWire.id) {
+            path.classList.add("highlighted");
+          } else {
+            path.classList.add("dimmed");
+          }
+        }
+      });
+
+      // Stepper text
+      const lbl = document.getElementById("stepperLabel");
+      const txt = document.getElementById("stepperText");
+      const note = document.getElementById("stepperNote");
+      if (stageNum === 0) {
+        lbl.textContent = "Etapa v0 · Solo placa USB";
+        txt.textContent = "En esta etapa no necesitás conectar ningún cable a la protoboard.";
+        note.textContent = "Conectá el Arduino Uno por USB y probá blink-test.ino antes de cablear módulos.";
+      } else if (selectedWire) {
+        lbl.textContent = `Cable ${state.activeWireIdx + 1} de ${stageWires.length} · Pin ${selectedWire.pin}`;
+        txt.textContent = selectedWire.label;
+        note.textContent = selectedWire.note;
+      } else {
+        lbl.textContent = `Vista completa · ${STAGES[stageNum].tag} (${stageWires.length} conexiones)`;
+        txt.textContent = "Tocá cualquier módulo, cable o fila de la tabla para enfocarte en esa conexión.";
+        note.textContent = "O presioná 'Cablear 1 por 1' para avanzar paso por paso.";
+      }
+
+      // Render table
+      const tbody = document.getElementById("pinTableBody");
+      tbody.innerHTML = "";
+      WIRES.forEach(w => {
+        const tr = document.createElement("tr");
+        const isFuture = stageNum === 0 || w.stage > stageNum;
+        const isActive = selectedWire && selectedWire.id === w.id;
+        tr.className = `wire-row${isFuture ? " future-row" : ""}${isActive ? " active-row" : ""}`;
+        tr.innerHTML = `
+          <td><span class="pin-chip">v${w.stage}</span></td>
+          <td><span class="wire-dot" style="background:${w.color}"></span><span class="pin-chip">${w.pin}</span></td>
+          <td><strong>${w.label}</strong></td>
+          <td style="color:var(--muted)">${w.note}</td>
+        `;
+        tr.addEventListener("click", () => {
+          if (w.stage > state.stage) {
+            selectStage(w.stage);
+          }
+          const list = getWiresForStage(state.stage);
+          state.activeWireIdx = list.findIndex(item => item.id === w.id);
+          renderWiring();
+        });
+        tbody.appendChild(tr);
+      });
+    }
+
+    function renderChecklist() {
+      const cur = STAGES[state.stage];
+      document.getElementById("stageLabelHead").textContent = cur.tag;
+      document.getElementById("checklistStageTitle").textContent = `${cur.tag} — ${cur.title}`;
+
+      const listEl = document.getElementById("checklistContainer");
+      listEl.innerHTML = "";
+      cur.checklist.forEach(item => {
+        const done = !!state.checked[item.id];
+        const li = document.createElement("li");
+        li.className = `check-item${done ? " done" : ""}`;
+        li.innerHTML = `
+          <input type="checkbox" id="chk-${item.id}" ${done ? "checked" : ""} />
+          <div>
+            <div class="check-title">${item.title}</div>
+            <div class="check-sub">${item.sub}</div>
+          </div>
+        `;
+        const checkbox = li.querySelector("input");
+        li.addEventListener("click", (e) => {
+          if (e.target !== checkbox) checkbox.checked = !checkbox.checked;
+          state.checked[item.id] = checkbox.checked;
+          li.classList.toggle("done", checkbox.checked);
+          saveState();
+          updateProgressUI();
+        });
+        listEl.appendChild(li);
+      });
+
+      // Jumper budget bar
+      const pct = Math.min(100, Math.round((cur.mhJumpers / 10) * 100));
+      const fill = document.getElementById("budgetFill");
+      fill.style.width = `${pct}%`;
+      fill.classList.remove("tight", "over");
+      if (cur.mhJumpers > 10) fill.classList.add("over");
+      else if (cur.mhJumpers >= 8) fill.classList.add("tight");
+      document.getElementById("budgetText").textContent = cur.mhNote;
+
+      updateProgressUI();
+    }
+
+    function selectStage(stageNum) {
+      state.stage = stageNum;
+      state.activeWireIdx = -1;
+      document.querySelectorAll(".stage-card").forEach(c => {
+        c.classList.toggle("active", Number(c.dataset.stage) === stageNum);
+      });
+      saveState();
+      renderWiring();
+      renderChecklist();
+    }
+
+    // Wire up stage cards
+    document.querySelectorAll(".stage-card").forEach(card => {
+      card.addEventListener("click", () => selectStage(Number(card.dataset.stage)));
+    });
+
+    // Wire up SVG clicks
+    document.querySelectorAll(".wire-path").forEach(path => {
+      path.addEventListener("click", () => {
+        const wId = path.dataset.wire;
+        const wObj = WIRES.find(w => w.id === wId);
+        if (!wObj) return;
+        if (wObj.stage > state.stage) selectStage(wObj.stage);
+        const list = getWiresForStage(state.stage);
+        state.activeWireIdx = list.findIndex(x => x.id === wId);
+        renderWiring();
+      });
+    });
+
+    document.querySelectorAll(".comp-node").forEach(node => {
+      node.addEventListener("click", () => {
+        const comp = node.dataset.comp;
+        const cStage = Number(node.dataset.stage);
+        if (cStage > state.stage) selectStage(cStage);
+        const list = getWiresForStage(state.stage);
+        const idx = list.findIndex(x => x.comp === comp);
+        if (idx >= 0) {
+          state.activeWireIdx = idx;
+          renderWiring();
+        }
+      });
+    });
+
+    // Stepper controls
+    document.getElementById("showAllWiresBtn").addEventListener("click", () => {
+      state.activeWireIdx = -1;
+      renderWiring();
+    });
+    document.getElementById("startGuideBtn").addEventListener("click", () => {
+      if (state.stage === 0) selectStage(1);
+      state.activeWireIdx = 0;
+      renderWiring();
+    });
+    document.getElementById("nextWireBtn").addEventListener("click", () => {
+      if (state.stage === 0) selectStage(1);
+      const list = getWiresForStage(state.stage);
+      state.activeWireIdx = (state.activeWireIdx + 1) % list.length;
+      renderWiring();
+    });
+    document.getElementById("prevWireBtn").addEventListener("click", () => {
+      if (state.stage === 0) selectStage(1);
+      const list = getWiresForStage(state.stage);
+      state.activeWireIdx = state.activeWireIdx <= 0 ? list.length - 1 : state.activeWireIdx - 1;
+      renderWiring();
+    });
+
+    document.getElementById("resetProgressBtn").addEventListener("click", () => {
+      if (confirm("¿Reiniciar todas las casillas del checklist?")) {
+        state.checked = {};
+        saveState();
+        renderChecklist();
+      }
+    });
+
+    // =========================================================================
+    // LIVE DESK BUDDY SIMULATOR (mirrors desk-buddy-v1.ino + v2/v3 previews)
+    // =========================================================================
+    const PRESETS = [
+      { name: "Demo 10s/5s",   focus: 10,      rest: 5 },
+      { name: "Pomodoro 25/5", focus: 25 * 60, rest: 5 * 60 },
+      { name: "Sprint 15/3",   focus: 15 * 60, rest: 3 * 60 },
+      { name: "Corto 5/1",     focus: 5 * 60,  rest: 1 * 60 }
+    ];
+
+    const sim = {
+      state: "REPOSO", // REPOSO | ENFOQUE | PAUSA | ALARMA | DESCANSO | SALUDO
+      prePause: "ENFOQUE",
+      alarmFromFocus: true,
+      presetIdx: 0,
+      totalSec: PRESETS[0].focus,
+      remSec: PRESETS[0].focus,
+      pomodoros: 0,
+      lastTickMs: performance.now(),
+      alarmStartMs: 0,
+      lastBurstMs: 0,
+      saludoUntilMs: 0,
+      soundEnabled: false,
+      audioCtx: null,
+      lightLevel: 75,
+      potBrightness: 65
+    };
+
+    const neoLeds = Array.from(document.querySelectorAll("#neoStrip .neo-led"));
+    const tmDigitsEl = document.getElementById("tmDigits");
+    const simStateBadge = document.getElementById("simStateBadge");
+    const simPresetLabel = document.getElementById("simPresetLabel");
+    const serialLogEl = document.getElementById("serialLog");
+    const buzzerBadge = document.getElementById("buzzerBadge");
+    const simDeviceEl = document.getElementById("simDevice");
+
+    function logSerial(msg) {
+      const div = document.createElement("div");
+      div.className = "serial-line";
+      div.textContent = msg;
+      serialLogEl.appendChild(div);
+      serialLogEl.scrollTop = serialLogEl.scrollHeight;
+    }
+
+    function playBeeps(count, onMs, offMs) {
+      let delay = 0;
+      for (let i = 0; i < count; i++) {
+        setTimeout(() => {
+          buzzerBadge.textContent = "🔊 BEEP!";
+          buzzerBadge.classList.add("ringing");
+          if (sim.soundEnabled) {
+            try {
+              if (!sim.audioCtx) sim.audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+              const osc = sim.audioCtx.createOscillator();
+              const gain = sim.audioCtx.createGain();
+              osc.type = "square";
+              osc.frequency.value = 2100; // KY-012 active buzzer pitch
+              gain.gain.value = 0.04;
+              osc.connect(gain);
+              gain.connect(sim.audioCtx.destination);
+              osc.start();
+              osc.stop(sim.audioCtx.currentTime + onMs / 1000);
+            } catch (_) {}
+          }
+        }, delay);
+        setTimeout(() => {
+          buzzerBadge.textContent = "🔇 Buzzer";
+          buzzerBadge.classList.remove("ringing");
+        }, delay + onMs);
+        delay += onMs + offMs;
+      }
+    }
+
+    function setDisplayTime(sec, colonOn) {
+      const m = String(Math.floor(sec / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      tmDigitsEl.innerHTML = `${m}<span class="tm-colon${colonOn ? "" : " off"}">:</span>${s}`;
+    }
+
+    function setDisplayWord(word) {
+      tmDigitsEl.textContent = word;
+    }
+
+    function setLed(idx, r, g, b) {
+      const el = neoLeds[idx];
+      if (!el) return;
+      if (r === 0 && g === 0 && b === 0) {
+        el.style.backgroundColor = "#1f2735";
+        el.style.boxShadow = "none";
+      } else {
+        el.style.backgroundColor = `rgb(${r}, ${g}, ${b})`;
+        el.style.boxShadow = `0 0 14px rgba(${r}, ${g}, ${b}, 0.75)`;
+      }
+    }
+
+    function clearLeds() {
+      for (let i = 0; i < 8; i++) setLed(i, 0, 0, 0);
+    }
+
+    function wave(now, periodMs, minV, maxV) {
+      const phase = now % periodMs;
+      const half = periodMs / 2;
+      const ratio = phase < half ? phase / half : (periodMs - phase) / half;
+      return Math.round(minV + (maxV - minV) * ratio);
+    }
+
+    function updateSimBadges() {
+      simStateBadge.textContent = sim.state;
+      simPresetLabel.textContent = PRESETS[sim.presetIdx].name;
+    }
+
+    function simGoIdle() {
+      sim.state = "REPOSO";
+      sim.totalSec = PRESETS[sim.presetIdx].focus;
+      sim.remSec = sim.totalSec;
+      setDisplayTime(sim.remSec, true);
+      updateSimBadges();
+      logSerial(`-> REPOSO (${PRESETS[sim.presetIdx].name})`);
+    }
+
+    function simStartFocus() {
+      sim.state = "ENFOQUE";
+      sim.totalSec = PRESETS[sim.presetIdx].focus;
+      sim.remSec = sim.totalSec;
+      sim.lastTickMs = performance.now();
+      playBeeps(1, 90, 60);
+      setDisplayTime(sim.remSec, true);
+      updateSimBadges();
+      logSerial("-> ENFOQUE iniciado");
+    }
+
+    function simStartRest() {
+      sim.state = "DESCANSO";
+      sim.totalSec = PRESETS[sim.presetIdx].rest;
+      sim.remSec = sim.totalSec;
+      sim.lastTickMs = performance.now();
+      playBeeps(2, 70, 70);
+      setDisplayTime(sim.remSec, true);
+      updateSimBadges();
+      logSerial("-> DESCANSO iniciado");
+    }
+
+    function simEnterAlarm(fromFocus) {
+      sim.state = "ALARMA";
+      sim.alarmFromFocus = fromFocus;
+      sim.alarmStartMs = performance.now();
+      sim.lastBurstMs = sim.alarmStartMs;
+      if (fromFocus) {
+        sim.pomodoros++;
+        playBeeps(3, 120, 90);
+        logSerial(`-> POMODORO COMPLETADO! Total hoy: ${sim.pomodoros}`);
+      } else {
+        playBeeps(2, 140, 100);
+        logSerial("-> DESCANSO TERMINADO!");
+      }
+      setDisplayWord("dOnE");
+      updateSimBadges();
+    }
+
+    function simPlayPause() {
+      if (sim.state === "REPOSO" || sim.state === "SALUDO") {
+        simStartFocus();
+      } else if (sim.state === "ENFOQUE" || sim.state === "DESCANSO") {
+        sim.prePause = sim.state;
+        sim.state = "PAUSA";
+        playBeeps(1, 60, 50);
+        setDisplayWord("PAUS");
+        updateSimBadges();
+        logSerial("-> PAUSA");
+      } else if (sim.state === "PAUSA") {
+        sim.state = sim.prePause;
+        sim.lastTickMs = performance.now();
+        playBeeps(1, 80, 50);
+        setDisplayTime(sim.remSec, true);
+        updateSimBadges();
+        logSerial("-> REANUDADO");
+      } else if (sim.state === "ALARMA") {
+        if (sim.alarmFromFocus) simStartRest();
+        else simGoIdle();
+      }
+    }
+
+    function simResetPreset() {
+      if (sim.state === "REPOSO" || sim.state === "SALUDO") {
+        sim.presetIdx = (sim.presetIdx + 1) % PRESETS.length;
+        sim.totalSec = PRESETS[sim.presetIdx].focus;
+        sim.remSec = sim.totalSec;
+        setDisplayTime(sim.remSec, true);
+        playBeeps(1, 45, 40);
+        updateSimBadges();
+        logSerial(`-> Preset cambiado a: ${PRESETS[sim.presetIdx].name}`);
+      } else {
+        simGoIdle();
+        playBeeps(1, 120, 50);
+      }
+    }
+
+    function simIrWave() {
+      if (sim.state === "ALARMA") {
+        logSerial("[IR D9] Gesto detectado -> Alarma silenciada");
+        simPlayPause();
+      } else if (sim.state === "REPOSO") {
+        sim.state = "SALUDO";
+        sim.saludoUntilMs = performance.now() + 1400;
+        setDisplayWord(" HI ");
+        playBeeps(2, 65, 65);
+        updateSimBadges();
+        logSerial("[IR D9] Gesto detectado -> ¡Hola! (HI)");
+      } else {
+        logSerial("[IR D9] Gesto detectado -> Alternando pausa");
+        simPlayPause();
+      }
+    }
+
+    function simPrintStatus() {
+      const m = Math.floor(sim.remSec / 60);
+      const s = String(sim.remSec % 60).padStart(2, "0");
+      logSerial(`[DeskBuddy] ${sim.state} | ${PRESETS[sim.presetIdx].name} | Rest: ${m}:${s} | Pomodoros: ${sim.pomodoros}`);
+    }
+
+    // Main animation loop for simulator
+    function simLoop(now) {
+      if (sim.state === "SALUDO" && now >= sim.saludoUntilMs) {
+        sim.state = "REPOSO";
+        setDisplayTime(sim.remSec, true);
+        updateSimBadges();
+      }
+
+      if (sim.state === "ENFOQUE" || sim.state === "DESCANSO") {
+        const elapsed = now - sim.lastTickMs;
+        const colonOn = elapsed < 500;
+        setDisplayTime(sim.remSec, colonOn);
+        if (elapsed >= 1000) {
+          sim.lastTickMs += 1000;
+          if (sim.remSec > 0) sim.remSec--;
+          setDisplayTime(sim.remSec, true);
+          if (sim.remSec === 0) {
+            simEnterAlarm(sim.state === "ENFOQUE");
+          }
+        }
+      } else if (sim.state === "PAUSA") {
+        if (Math.floor(now / 1500) % 2 === 0) setDisplayWord("PAUS");
+        else setDisplayTime(sim.remSec, true);
+      } else if (sim.state === "ALARMA") {
+        if (now - sim.alarmStartMs < 15000 && now - sim.lastBurstMs >= 2500) {
+          sim.lastBurstMs = now;
+          playBeeps(sim.alarmFromFocus ? 3 : 2, 110, 85);
+        }
+      }
+
+      // LEDs rendering
+      const isDarkDesk = sim.lightLevel < 35;
+      simDeviceEl.classList.toggle("desk-dark", isDarkDesk);
+
+      clearLeds();
+      if (sim.state === "SALUDO") {
+        const active = Math.floor((now / 90) % 8);
+        setLed(active, 56, 189, 248);
+        if (active > 0) setLed(active - 1, 14, 116, 144);
+      } else if (sim.state === "REPOSO") {
+        if (isDarkDesk) {
+          // v3 preview: automatic warm desk lamp when LDR senses dark!
+          const scale = sim.potBrightness / 100;
+          const r = Math.round(255 * scale);
+          const g = Math.round(185 * scale);
+          const b = Math.round(85 * scale);
+          for (let i = 0; i < 8; i++) setLed(i, r, g, b);
+        } else {
+          const v = wave(now, 3000, 25, 190);
+          for (let i = 2; i <= 5; i++) setLed(i, 0, Math.round(v * 0.55), v);
+        }
+      } else if (sim.state === "ENFOQUE" || sim.state === "DESCANSO") {
+        const doneSec = Math.max(0, sim.totalSec - sim.remSec);
+        const full = Math.floor((doneSec * 8) / Math.max(1, sim.totalSec));
+        const pulse = wave(now, 1100, 45, 255) / 255;
+        const base = sim.state === "ENFOQUE" ? [255, 95, 10] : [16, 220, 120];
+        for (let i = 0; i < 8; i++) {
+          if (i < full) setLed(i, base[0], base[1], base[2]);
+          else if (i === full) {
+            setLed(i, Math.round(base[0] * pulse), Math.round(base[1] * pulse), Math.round(base[2] * pulse));
+          }
+        }
+      } else if (sim.state === "PAUSA") {
+        const p = wave(now, 1700, 35, 220);
+        setLed(0, p, Math.round(p * 0.55), 0);
+        setLed(7, p, Math.round(p * 0.55), 0);
+      } else if (sim.state === "ALARMA") {
+        if (Math.floor(now / 300) % 2 === 0) {
+          const c = sim.alarmFromFocus ? [34, 235, 110] : [56, 189, 248];
+          for (let i = 0; i < 8; i++) setLed(i, c[0], c[1], c[2]);
+        }
+      }
+
+      requestAnimationFrame(simLoop);
+    }
+
+    // Bind simulator controls
+    document.getElementById("simPlayBtn").addEventListener("click", simPlayPause);
+    document.getElementById("simResetBtn").addEventListener("click", simResetPreset);
+    document.getElementById("simIrBtn").addEventListener("click", simIrWave);
+
+    document.getElementById("soundToggleBtn").addEventListener("click", (e) => {
+      sim.soundEnabled = !sim.soundEnabled;
+      e.currentTarget.textContent = sim.soundEnabled ? "🔊 Audio ON" : "🔈 Audio OFF";
+      if (sim.soundEnabled) playBeeps(1, 60, 40);
+    });
+
+    document.getElementById("simLightRange").addEventListener("input", (e) => {
+      sim.lightLevel = Number(e.target.value);
+      document.getElementById("simLightVal").textContent = `${sim.lightLevel}%`;
+      if (sim.lightLevel < 35 && sim.state === "REPOSO") {
+        simDeviceEl.style.boxShadow = `inset 0 0 36px rgba(255, 185, 85, ${(sim.potBrightness / 260).toFixed(2)})`;
+      } else {
+        simDeviceEl.style.boxShadow = "inset 0 0 28px rgba(0, 0, 0, 0.5)";
+      }
+    });
+
+    document.getElementById("simPotRange").addEventListener("input", (e) => {
+      sim.potBrightness = Number(e.target.value);
+      document.getElementById("simPotVal").textContent = `${sim.potBrightness}%`;
+    });
+
+    document.querySelectorAll("[data-serial]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const cmd = btn.dataset.serial;
+        logSerial(`> ${cmd}`);
+        if (cmd === "p") simPlayPause();
+        if (cmd === "r") simResetPreset();
+        if (cmd === "s") simPrintStatus();
+      });
+    });
+
+    // =========================================================================
+    // INIT
+    // =========================================================================
+    applyTheme();
+    selectStage(state.stage);
+    logSerial("Desk Buddy v1 iniciado (simulación en vivo)");
+    logSerial("Tip: está en 'Demo 10s/5s' para probar rápido.");
+    logSerial("Probá 'Pasar mano' (v2) o bajar la luz a <35% (v3).");
+    updateSimBadges();
+    requestAnimationFrame(simLoop);
+  </script>
+</body>
+</html>

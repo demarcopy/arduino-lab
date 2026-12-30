@@ -52,6 +52,8 @@ Fichas técnicas rápidas con pines, voltajes, límites de corriente, fórmulas 
 ## 3. Experimentos (`03-experimentos/`)
 Registro práctico de circuitos probados en protoboard, mediciones, código y errores resueltos.
 
+- **Proyectos activos:**
+  - [[01-desk-buddy|01 — Desk Buddy (Compañero de Escritorio)]]
 - Usá la plantilla [[experimento-template]] cada vez que documentes una práctica nueva.
 - Seguí tu avance general desde `bitacora.md` en la raíz del repositorio.
 
@@ -59,6 +61,7 @@ Registro práctico de circuitos probados en protoboard, mediciones, código y er
 
 ## 4. Recursos y Plantillas
 - Plantilla de práctica: [[experimento-template]]
+- Guía visual interactiva de Desk Buddy: `docs/guias/desk-buddy-guia.html` *(abrir en navegador)*
 - Imágenes, fotos de protoboard y esquemáticos: carpeta `assets/`
 - Código fuente de Arduino: carpeta `sketches/` en la raíz del repositorio
 - Resumen rápido de sintaxis C/Arduino: `cheatsheets/fundamentos-c-arduino.md`
