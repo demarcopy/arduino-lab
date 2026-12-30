@@ -14,6 +14,19 @@ Lista priorizada de componentes y herramientas para expandir [[mi-inventario|mi 
 
 ---
 
+## Fase 0 — Para destrabar el Desk Buddy ahora (Fablet & Bertoni)
+
+- [ ] **Botones compatibles con protoboard / jumpers** *(los `PBS-110` del inventario son de panel con ojal para soldar)*
+  - **Opción 1 (disponible online):** ×2 o ×3 **[Módulo Sensor Touch Capacitivo TTP223](https://fabletybertoni.com/product/arduino-modulo-sensor-touch-capacitivo-ttp223/)** (~USD 0,66 c/u). Trae 3 pines macho estándar (`VCC`, `I/O`, `GND`), funciona tocando con el dedo y se conecta directo con jumpers M–H sin soldar.
+  - **Opción 2 (preguntar en mostrador):** *tact switch* / pulsadores táctiles de 4 patas (`6×6 mm`) para protoboard (no figuran publicados en la web de Fablet & Bertoni).
+- [ ] **[Cable Jumper Macho/Hembra 40 pcs 20 cm](https://fabletybertoni.com/product/cable-jumper-macho-hembra-40-pcs-20cm/)**
+  - Con los ~10 actuales ya usás 6 entre `TM1637` (4) y `Buzzer` (2); sumar un paquete de 40 te deja conectar botones touch, `Sensor IR` y `Potenciómetro` a la vez.
+- [ ] **[Tira de 40 pines macho 2.54 mm](https://fabletybertoni.com/product/arduino-tira-de-40-pines-macho-2-54mm/)** *(si decidís soldar la barra `WS2812B`)*
+  - Permite soldar 3 pines en `DIN / 5V / GND` de la barra RGB.
+- [ ] *(Opcional, cuando quieras soldar)* **[Soldador tipo lápiz 60 W](https://fabletybertoni.com/product/soldador-tipo-lapiz-60w/)** + alambre de estaño 60/40 con resina.
+
+---
+
 ## Fase 1 — Actuadores y protocolos (siguiente salto de aprendizaje)
 
 Desbloquean **movimiento físico**, **pantallas gráficas** y el protocolo **I2C** (que hoy no está en el inventario).

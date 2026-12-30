@@ -37,7 +37,7 @@ Mapeo de todos los componentes, módulos y herramientas disponibles para armar e
 | [[sensor-ir-obstaculos\|Sensor de obstáculos IR]] | MH-B / FC-51 | Digital (activo en `LOW`) | `VCC`, `GND`, `OUT` |
 | [[sensor-lluvia-humedad\|Sensor de lluvia]] | Raindrops DSK + módulo LM393 | Analógica (`AO`) + Digital (`DO`) | `VCC`, `GND`, `DO`, `AO` |
 | [[sensor-lluvia-humedad\|Sensor de humedad de suelo]] | YL-69 / FC-28 + módulo LM393 | Analógica (`AO`) + Digital (`DO`) | `VCC`, `GND`, `DO`, `AO` |
-| [[pulsador\|Pulsadores de panel]] | PBS-110 rojos con tuerca (×3, NA) | Digital (`INPUT_PULLUP`) | 2 terminales (sin polaridad) |
+| [[pulsador\|Pulsadores de panel]] | PBS-110 rojos con tuerca (×3, NA) | Digital (`INPUT_PULLUP`) | 2 terminales planos tipo ojal para soldar (no calzan en protoboard ni en jumpers hembra) |
 | Fotoresistencia (LDR) | GL5528 5 mm (pack ×10) | Analógica (divisor de tensión) | 2 terminales (sin polaridad) · Usar en serie con [[resistencia]] fija *(comprado 2026-12-29)* |
 | [[potenciometro\|Potenciómetro]] | Eje estriado lineal (×1, confirmar valor con tester) | Analógica (`0–5 V`) | 3 terminales tipo ojal · Conectar con jumpers M–H para no dañar la protoboard *(comprado 2026-12-29)* |
 
@@ -47,7 +47,7 @@ Mapeo de todos los componentes, módulos y herramientas disponibles para armar e
 
 | Componente | Modelo | Interfaz | Notas clave |
 | :--- | :--- | :--- | :--- |
-| [[tira-ws2812b\|Barra de 8 LEDs RGB]] | WS2812B (NeoPixel Stick 8×5050) | 1 pin digital (`DIN`) | Librería `Adafruit_NeoPixel` / `FastLED` · R `330 Ω` en `DIN` |
+| [[tira-ws2812b\|Barra de 8 LEDs RGB]] | WS2812B (NeoPixel Stick 8×5050) | 1 pin digital (`DIN`) | Librería `Adafruit_NeoPixel` / `FastLED` · R `330 Ω` en `DIN` · Sin pines header soldados todavía |
 | [[display-tm1637\|Display 4 dígitos 7 segmentos]] | Módulo 4 pines (TM1637) con `:` | 2 pines (`CLK`, `DIO`) | Ideal para contadores, cronómetros, porcentajes y relojes |
 | [[buzzer\|Módulo Buzzer Activo]] | KY-012 (3 pines: `S`, centro, `-`) | Digital (`HIGH`/`LOW`) | Tiene oscilador interno (pitido fijo) |
 | [[led\|LEDs 5 mm transparentes]] | Cápsula *clear* (varios) | Digital / PWM | Usar siempre con [[resistencia]] de `220 Ω` o `330 Ω` |

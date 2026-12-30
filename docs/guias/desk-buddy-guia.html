@@ -689,6 +689,65 @@
       color: #111827;
       font-weight: 700;
     }
+
+    /* Dedicated TM1637 beginner close-up panel */
+    .tm-focus-panel {
+      margin-bottom: 20px;
+    }
+    .tm-focus-intro {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 820px) {
+      .tm-focus-intro { grid-template-columns: 1fr; }
+    }
+    .tm-pill-card {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      font-size: 0.83rem;
+    }
+    .tm-pill-card strong {
+      display: block;
+      margin-bottom: 2px;
+      color: var(--text);
+    }
+    .tm-pill-card span { color: var(--muted); }
+    .tm-step-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .tm-step-btn.active {
+      background: var(--accent);
+      color: #06131f;
+      border-color: transparent;
+    }
+    .tm-zoom-wire {
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: opacity 0.2s, stroke-width 0.2s, filter 0.2s;
+      cursor: pointer;
+    }
+    .tm-zoom-wire.dimmed { opacity: 0.12; }
+    .tm-zoom-wire.highlighted {
+      stroke-width: 6 !important;
+      filter: drop-shadow(0 0 8px currentColor);
+      opacity: 1 !important;
+    }
+    .tm-step-detail {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+    }
   </style>
 </head>
 <body>
@@ -752,6 +811,190 @@
       </button>
     </section>
 
+    <!-- DEDICATED BEGINNER CLOSE-UP: PBS-110 2-PIN PUSHBUTTONS -->
+    <section class="panel tm-focus-panel" id="btnFocusPanel">
+      <div class="panel-head">
+        <h2>🔴 Paso actual: Cómo conectar los 2 Pulsadores rojos (PBS-110 de 2 patas)</h2>
+        <span class="badge">NO cruzan el canal central · Sin polaridad</span>
+      </div>
+      <div class="panel-body">
+        <div class="tm-focus-intro">
+          <div class="tm-pill-card">
+            <strong>Opción A (más fácil): Cables Macho–Hembra</strong>
+            <span>Tus botones <code>PBS-110</code> tienen <b>2 patitas</b> (no 4). Enchufá el lado <b>hembra</b> de 2 cables Macho–Hembra directo en las 2 patitas de cada botón (sin tocar la protoboard para sostener el botón).</span>
+          </div>
+          <div class="tm-pill-card">
+            <strong>Opción B (en protoboard): 2 filas distintas</strong>
+            <span>Si las patitas entran bien, pinchalas del <b>mismo lado</b> en <b>dos filas distintas</b> (ej. fila 10 y fila 12). Nunca en la misma fila, y <b>no hace falta cruzar la ranura central</b>.</span>
+          </div>
+          <div class="tm-pill-card">
+            <strong>Dónde va cada punta macho</strong>
+            <span><b>Botón 1 (PLAY):</b> una pata al pin <code>2</code> y la otra al riel azul <code>−</code>.<br/><b>Botón 2 (RESET):</b> una pata al pin <code>3</code> y la otra al riel azul <code>−</code>.</span>
+          </div>
+        </div>
+
+        <div class="diagram-box">
+          <svg viewBox="0 0 860 270" xmlns="http://www.w3.org/2000/svg" aria-label="Diagrama ampliado de los dos pulsadores PBS-110 de dos patas">
+            <rect width="860" height="270" fill="#0b0f16" rx="8"/>
+            <!-- Wires Botón 1 PLAY -->
+            <path d="M 250 86 L 430 86 L 430 62 L 560 62" fill="none" stroke="#f97316" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M 250 112 L 395 112 L 395 198 L 560 198" fill="none" stroke="#60a5fa" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Wires Botón 2 RESET -->
+            <path d="M 250 184 L 456 184 L 456 102 L 560 102" fill="none" stroke="#eab308" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M 250 210 L 372 210 L 372 226 L 560 226" fill="none" stroke="#93c5fd" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+            <!-- Botón 1 -->
+            <rect x="28" y="42" width="222" height="90" rx="12" fill="#172030" stroke="#f97316" stroke-width="1.8"/>
+            <circle cx="74" cy="87" r="24" fill="#dc2626" stroke="#fca5a5" stroke-width="2.5"/>
+            <text x="74" y="92" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="12" font-weight="bold">PLAY</text>
+            <text x="114" y="68" fill="#f8fafc" font-family="sans-serif" font-size="12.5" font-weight="bold">Botón 1 (PBS-110)</text>
+            <text x="114" y="90" fill="#fdba74" font-family="monospace" font-size="11">Pata A → Pin 2</text>
+            <text x="114" y="114" fill="#93c5fd" font-family="monospace" font-size="11">Pata B → Riel azul −</text>
+
+            <!-- Botón 2 -->
+            <rect x="28" y="144" width="222" height="90" rx="12" fill="#172030" stroke="#eab308" stroke-width="1.8"/>
+            <circle cx="74" cy="189" r="24" fill="#dc2626" stroke="#fca5a5" stroke-width="2.5"/>
+            <text x="74" y="194" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="12" font-weight="bold">RESET</text>
+            <text x="114" y="170" fill="#f8fafc" font-family="sans-serif" font-size="12.5" font-weight="bold">Botón 2 (PBS-110)</text>
+            <text x="114" y="192" fill="#fde047" font-family="monospace" font-size="11">Pata A → Pin 3</text>
+            <text x="114" y="216" fill="#93c5fd" font-family="monospace" font-size="11">Pata B → Riel azul −</text>
+
+            <!-- Arduino Uno -->
+            <rect x="560" y="26" width="272" height="106" rx="12" fill="#0f3d56" stroke="#2286b5" stroke-width="2"/>
+            <text x="696" y="47" text-anchor="middle" fill="#e0f2fe" font-family="sans-serif" font-size="12.5" font-weight="bold">ARDUINO UNO (Pines digitales)</text>
+            <circle cx="578" cy="62" r="7" fill="#f97316" stroke="#ffffff" stroke-width="1.5"/>
+            <text x="595" y="67" fill="#ffffff" font-family="monospace" font-size="13" font-weight="bold">Pin 2 ← Botón 1 (PLAY)</text>
+            <circle cx="578" cy="102" r="7" fill="#eab308" stroke="#ffffff" stroke-width="1.5"/>
+            <text x="595" y="107" fill="#ffffff" font-family="monospace" font-size="13" font-weight="bold">Pin 3 ← Botón 2 (RESET)</text>
+
+            <!-- Protoboard Blue Rail -->
+            <rect x="560" y="152" width="272" height="96" rx="12" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+            <text x="696" y="174" text-anchor="middle" fill="#f8fafc" font-family="sans-serif" font-size="12.5" font-weight="bold">PROTOBOARD (Riel azul −, filas 1–30)</text>
+            <line x1="576" y1="198" x2="816" y2="198" stroke="#60a5fa" stroke-width="4"/>
+            <circle cx="578" cy="198" r="7" fill="#60a5fa" stroke="#ffffff" stroke-width="1.5"/>
+            <text x="595" y="191" fill="#bfdbfe" font-family="monospace" font-size="11.5">Otra pata Botón 1 → Riel azul (−)</text>
+            <circle cx="578" cy="226" r="7" fill="#93c5fd" stroke="#ffffff" stroke-width="1.5"/>
+            <text x="595" y="231" fill="#bfdbfe" font-family="monospace" font-size="11.5">Otra pata Botón 2 → Riel azul (−)</text>
+
+            <text x="430" y="256" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="11">Al enchufar el USB: apretá RESET (D3) para cambiar a 00:10 (demo) y PLAY (D2) para arrancar el conteo.</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEDICATED BEGINNER CLOSE-UP: TM1637 DISPLAY WIRING -->
+    <section class="panel tm-focus-panel" id="tmFocusPanel">
+      <div class="panel-head">
+        <h2>🔎 Paso a paso visual: Cómo conectar el Display TM1637</h2>
+        <span class="badge">4 cables Macho–Hembra · Sin resistencias</span>
+      </div>
+      <div class="panel-body">
+        <div class="tm-focus-intro">
+          <div class="tm-pill-card">
+            <strong>1. Qué cables usar</strong>
+            <span>4 cables <b>Macho–Hembra</b>. El lado <b>hembra</b> (agujerito) se enchufa en las 4 patitas metálicas del display. No hace falta clavar el display en la protoboard.</span>
+          </div>
+          <div class="tm-pill-card">
+            <strong>2. Por qué NO van los 4 juntos al Arduino</strong>
+            <span><b>VCC</b> y <b>GND</b> son solo energía (van a la <b>protoboard</b>). <b>CLK</b> y <b>DIO</b> son los datos (van al <b>Arduino</b>).</span>
+          </div>
+          <div class="tm-pill-card">
+            <strong>3. Si los cables vienen pegados en cinta</strong>
+            <span>Separá suavemente con los dedos las 4 puntas <b>macho</b> del extremo libre para llevar 2 a la protoboard y 2 al Arduino.</span>
+          </div>
+        </div>
+
+        <div class="tm-step-btns" id="tmStepBtns">
+          <button class="btn tm-step-btn active" data-tmwire="all" type="button">Ver los 4 cables</button>
+          <button class="btn tm-step-btn" data-tmwire="vcc" type="button">1. VCC → Riel rojo (+)</button>
+          <button class="btn tm-step-btn" data-tmwire="gnd" type="button">2. GND → Riel azul (−)</button>
+          <button class="btn tm-step-btn" data-tmwire="clk" type="button">3. CLK → Arduino pin 4</button>
+          <button class="btn tm-step-btn" data-tmwire="dio" type="button">4. DIO → Arduino pin 5</button>
+        </div>
+
+        <div class="diagram-box">
+          <svg viewBox="0 0 860 320" xmlns="http://www.w3.org/2000/svg" id="tmZoomSvg" aria-label="Diagrama ampliado de los 4 cables del Display TM1637">
+            <rect width="860" height="320" fill="#0b0f16" rx="8"/>
+
+            <!-- Wires -->
+            <!-- CLK -> Arduino D4 -->
+            <path class="tm-zoom-wire" data-tmwire="clk" d="M 332 106 L 460 106 L 460 76 L 560 76" stroke="#38bdf8" stroke-width="4.2"/>
+            <!-- DIO -> Arduino D5 -->
+            <path class="tm-zoom-wire" data-tmwire="dio" d="M 332 138 L 482 138 L 482 114 L 560 114" stroke="#22c55e" stroke-width="4.2"/>
+            <!-- VCC -> Protoboard Red + -->
+            <path class="tm-zoom-wire" data-tmwire="vcc" d="M 332 170 L 456 170 L 456 226 L 560 226" stroke="#ef4444" stroke-width="4.2"/>
+            <!-- GND -> Protoboard Blue - -->
+            <path class="tm-zoom-wire" data-tmwire="gnd" d="M 332 202 L 430 202 L 430 264 L 560 264" stroke="#60a5fa" stroke-width="4.2"/>
+
+            <!-- LEFT: TM1637 Module -->
+            <rect x="24" y="54" width="272" height="190" rx="12" fill="#1d4ed8" stroke="#60a5fa" stroke-width="2"/>
+            <circle cx="42" cy="72" r="6" fill="#cbd5e1"/>
+            <circle cx="278" cy="72" r="6" fill="#cbd5e1"/>
+            <circle cx="42" cy="226" r="6" fill="#cbd5e1"/>
+            <circle cx="278" cy="226" r="6" fill="#cbd5e1"/>
+            <rect x="44" y="88" width="184" height="118" rx="6" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+            <text x="136" y="166" text-anchor="middle" fill="#cbd5e1" font-family="monospace" font-size="48" font-weight="bold">88:88</text>
+            <text x="136" y="74" text-anchor="middle" fill="#e0f2fe" font-family="sans-serif" font-size="13" font-weight="bold">DISPLAY TM1637</text>
+
+            <!-- 4 Pins on TM1637 -->
+            <g font-family="monospace" font-size="12" font-weight="bold">
+              <rect x="236" y="94" width="52" height="24" rx="4" fill="#0f172a"/>
+              <text x="262" y="110" text-anchor="middle" fill="#38bdf8">CLK</text>
+              <rect x="294" y="101" width="38" height="10" rx="3" fill="#334155" stroke="#94a3b8"/>
+
+              <rect x="236" y="126" width="52" height="24" rx="4" fill="#0f172a"/>
+              <text x="262" y="142" text-anchor="middle" fill="#4ade80">DIO</text>
+              <rect x="294" y="133" width="38" height="10" rx="3" fill="#334155" stroke="#94a3b8"/>
+
+              <rect x="236" y="158" width="52" height="24" rx="4" fill="#0f172a"/>
+              <text x="262" y="174" text-anchor="middle" fill="#f87171">VCC</text>
+              <rect x="294" y="165" width="38" height="10" rx="3" fill="#334155" stroke="#94a3b8"/>
+
+              <rect x="236" y="190" width="52" height="24" rx="4" fill="#0f172a"/>
+              <text x="262" y="206" text-anchor="middle" fill="#93c5fd">GND</text>
+              <rect x="294" y="197" width="38" height="10" rx="3" fill="#334155" stroke="#94a3b8"/>
+            </g>
+            <text x="313" y="232" text-anchor="middle" fill="#fbbf24" font-family="sans-serif" font-size="11" font-weight="bold">↑ Lado HEMBRA</text>
+            <text x="313" y="246" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="10">(agujerito)</text>
+
+            <!-- UPPER RIGHT: Arduino Uno Digital Pins -->
+            <rect x="560" y="24" width="276" height="132" rx="12" fill="#0f3d56" stroke="#2286b5" stroke-width="2"/>
+            <text x="698" y="47" text-anchor="middle" fill="#e0f2fe" font-family="sans-serif" font-size="13" font-weight="bold">ARDUINO UNO (Pines digitales)</text>
+            <text x="698" y="63" text-anchor="middle" fill="#7dd3fc" font-family="sans-serif" font-size="10.5">Solo van los 2 cables de DATOS (puntas macho)</text>
+
+            <circle cx="578" cy="76" r="7" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.5"/>
+            <text x="594" y="81" fill="#f8fafc" font-family="monospace" font-size="13" font-weight="bold">Pin 4  ← CLK</text>
+
+            <circle cx="578" cy="114" r="7" fill="#22c55e" stroke="#dcfce7" stroke-width="1.5"/>
+            <text x="594" y="119" fill="#f8fafc" font-family="monospace" font-size="13" font-weight="bold">Pin 5 (~) ← DIO</text>
+            <text x="594" y="138" fill="#94a3b8" font-family="sans-serif" font-size="10.5">El símbolo ~ (PWM) no molesta; se usa igual.</text>
+
+            <!-- LOWER RIGHT: Protoboard MP-830A Power Rails -->
+            <rect x="560" y="176" width="276" height="122" rx="12" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+            <text x="698" y="198" text-anchor="middle" fill="#f8fafc" font-family="sans-serif" font-size="13" font-weight="bold">PROTOBOARD (Primera mitad, filas 1–30)</text>
+            <text x="698" y="213" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="10.5">Solo van los 2 cables de ENERGÍA (puntas macho)</text>
+
+            <!-- Red rail -->
+            <line x1="576" y1="226" x2="820" y2="226" stroke="#ef4444" stroke-width="4"/>
+            <circle cx="578" cy="226" r="7" fill="#ef4444" stroke="#fee2e2" stroke-width="1.5"/>
+            <text x="594" y="244" fill="#fca5a5" font-family="monospace" font-size="12" font-weight="bold">Riel rojo (+) ← VCC (ya tiene 5V)</text>
+
+            <!-- Blue rail -->
+            <line x1="576" y1="264" x2="820" y2="264" stroke="#60a5fa" stroke-width="4"/>
+            <circle cx="578" cy="264" r="7" fill="#60a5fa" stroke="#dbeafe" stroke-width="1.5"/>
+            <text x="594" y="282" fill="#bfdbfe" font-family="monospace" font-size="12" font-weight="bold">Riel azul (−) ← GND (ya tiene GND)</text>
+
+            <!-- Mid labels -->
+            <text x="495" y="299" text-anchor="middle" fill="#fbbf24" font-family="sans-serif" font-size="11" font-weight="bold">Puntas MACHO (pin rígido) →</text>
+          </svg>
+        </div>
+
+        <div class="tm-step-detail" id="tmStepDetail">
+          <strong>Resumen de los 4 cables Macho–Hembra:</strong> enchufá los 4 extremos <b>hembra</b> en <code>CLK</code>, <code>DIO</code>, <code>VCC</code> y <code>GND</code> del display. Del otro lado (<b>macho</b>), mandá <code>VCC</code> al riel rojo <code>+</code>, <code>GND</code> al riel azul <code>−</code>, <code>CLK</code> al pin <code>4</code> y <code>DIO</code> al pin <code>5</code>. Tocá cualquiera de los botones numerados arriba para aislar un cable por vez.
+        </div>
+      </div>
+    </section>
+
     <!-- MAIN GRID: WIRING DIAGRAM + LIVE SIMULATOR -->
     <section class="main-grid">
       <!-- LEFT: WIRING DIAGRAM & PINOUT -->
@@ -789,6 +1032,10 @@
                 <path class="wire-path" data-wire="tmClk" data-stage="1" d="M 455 198 L 535 198 L 535 182 L 585 182" stroke="#38bdf8" stroke-width="3"/>
                 <!-- D5 -> TM1637 DIO -->
                 <path class="wire-path" data-wire="tmDio" data-stage="1" d="M 455 222 L 548 222 L 548 206 L 585 206" stroke="#0ea5e9" stroke-width="3"/>
+                <!-- TM1637 VCC -> Breadboard + -->
+                <path class="wire-path" data-wire="tmVcc" data-stage="1" d="M 585 218 L 560 218 L 560 415 L 485 415" stroke="#ef4444" stroke-width="2.8"/>
+                <!-- TM1637 GND -> Breadboard - -->
+                <path class="wire-path" data-wire="tmGnd" data-stage="1" d="M 585 226 L 570 226 L 570 432 L 485 432" stroke="#60a5fa" stroke-width="2.8"/>
 
                 <!-- D6 -> Resistor 330 -> WS2812B DIN -->
                 <path class="wire-path" data-wire="wsDin" data-stage="1" d="M 455 246 L 505 246 L 505 278 L 585 278" stroke="#22c55e" stroke-width="3.2"/>
@@ -1081,7 +1328,7 @@
 
           <div class="callout warn">
             <strong>🧪 Tip con tu tester DT9205 (antes de Etapa v3)</strong>
-            Medí el potenciómetro (extremo a extremo) y las 2 tiras de resistencias sin confirmar (<code>21k</code>/<code>14k</code>) en escala de ohmios (Ω) para elegir la mejor resistencia fija (ideal <code>10 kΩ</code>) del divisor de la LDR.
+            Ya confirmaste tu resistencia de <code>4.7 kΩ</code> (la tira anotada como <code>14k</code>). Antes de armar la Etapa v3, medí tu potenciómetro (extremo a extremo) para saber su valor exacto.
           </div>
 
           <details class="faq">
@@ -1166,18 +1413,20 @@
     ];
 
     const WIRES = [
-      { id: "pwr5v",   stage: 1, comp: "proto",   pin: "5V",  color: "#ef4444", label: "5V → Riel rojo (+) protoboard",       note: "Alimentación común (usar solo filas 1..30 de la MP-830A)." },
-      { id: "pwrgnd",  stage: 1, comp: "proto",   pin: "GND", color: "#94a3b8", label: "GND → Riel azul/negro (−) protoboard", note: "Tierra común para todos los módulos y botones." },
-      { id: "tmClk",   stage: 1, comp: "tm1637",  pin: "D4",  color: "#38bdf8", label: "D4 → TM1637 CLK (+ VCC/GND a rieles)", note: "Señal de reloj del display de 4 dígitos." },
-      { id: "tmDio",   stage: 1, comp: "tm1637",  pin: "D5",  color: "#0ea5e9", label: "D5 → TM1637 DIO",                     note: "Señal de datos del display (no es I2C, usa pines digitales)." },
-      { id: "wsDin",   stage: 1, comp: "ws2812b", pin: "D6",  color: "#22c55e", label: "D6 → Resistencia 330 Ω → WS2812B DIN", note: "Entrar siempre por DIN. Conectar 5V y GND a rieles." },
-      { id: "buzzer",  stage: 1, comp: "buzzer",  pin: "D8",  color: "#eab308", label: "D8 → Buzzer KY-012 pin S (− a GND)",  note: "Buzzer activo: suena con HIGH/LOW sin tone()." },
-      { id: "btnPlay", stage: 1, comp: "buttons", pin: "D2",  color: "#f97316", label: "D2 → Pulsador PLAY/PAUSA → GND",      note: "Usa INPUT_PULLUP interno: presionado = LOW." },
-      { id: "btnReset",stage: 1, comp: "buttons", pin: "D3",  color: "#fb923c", label: "D3 → Pulsador RESET/PRESET → GND",    note: "En REPOSO cambia preset; corriendo resetea." },
-      { id: "irOut",   stage: 2, comp: "ir",      pin: "D9",  color: "#e879f9", label: "D9 → Sensor IR FC-51 OUT (+5V/GND)",  note: "Etapa v2: entrega LOW al pasar la mano frente al sensor." },
-      { id: "btnModo", stage: 3, comp: "buttons", pin: "D7",  color: "#c084fc", label: "D7 → Pulsador MODO → GND",            note: "Etapa v3: alterna Modo Pomodoro / Modo Luz Auto." },
-      { id: "potA0",   stage: 3, comp: "pot",     pin: "A0",  color: "#2dd4bf", label: "A0 → Potenciómetro pata central",     note: "Etapa v3: extremos a 5V y GND. Regula brillo de luz." },
-      { id: "ldrA1",   stage: 3, comp: "ldr",     pin: "A1",  color: "#facc15", label: "A1 → Punto medio LDR + R 10 kΩ",      note: "Etapa v3: 5V → LDR → A1 → R 10 kΩ → GND." }
+      { id: "pwr5v",   stage: 1, comp: "proto",   pin: "5V",   color: "#ef4444", label: "5V → Riel rojo (+) protoboard",         note: "Cable Macho–Macho. Alimentación común en filas 1..30 de la MP-830A." },
+      { id: "pwrgnd",  stage: 1, comp: "proto",   pin: "GND",  color: "#94a3b8", label: "GND → Riel azul (−) protoboard",        note: "Cable Macho–Macho. Tierra común en la misma mitad (filas 1..30)." },
+      { id: "tmVcc",   stage: 1, comp: "tm1637",  pin: "5V+",  color: "#ef4444", label: "TM1637 VCC → Riel rojo (+) protoboard", note: "Cable Macho–Hembra (hembra en display, macho en riel rojo). Energía del display." },
+      { id: "tmGnd",   stage: 1, comp: "tm1637",  pin: "GND−", color: "#60a5fa", label: "TM1637 GND → Riel azul (−) protoboard", note: "Cable Macho–Hembra (hembra en display, macho en riel azul). Tierra del display." },
+      { id: "tmClk",   stage: 1, comp: "tm1637",  pin: "D4",   color: "#38bdf8", label: "TM1637 CLK → Arduino pin digital 4",    note: "Cable Macho–Hembra (hembra en display, macho en pin 4). Sin resistencia." },
+      { id: "tmDio",   stage: 1, comp: "tm1637",  pin: "D5",   color: "#0ea5e9", label: "TM1637 DIO → Arduino pin digital 5",    note: "Cable Macho–Hembra (hembra en display, macho en pin 5 ~). Sin resistencia." },
+      { id: "wsDin",   stage: 1, comp: "ws2812b", pin: "D6",   color: "#22c55e", label: "D6 → Resistencia 330 Ω → WS2812B DIN",  note: "Entrar siempre por DIN (no DOUT). Conectar 5V y GND de la barra a los rieles." },
+      { id: "buzzer",  stage: 1, comp: "buzzer",  pin: "D8",   color: "#eab308", label: "D8 → Buzzer KY-012 pin S (− a GND)",    note: "Cables Macho–Hembra. Buzzer activo: suena con HIGH/LOW sin tone()." },
+      { id: "btnPlay", stage: 1, comp: "buttons", pin: "D2",   color: "#f97316", label: "D2 → Pulsador PLAY/PAUSA → GND",        note: "Usa INPUT_PULLUP interno: presionado = LOW." },
+      { id: "btnReset",stage: 1, comp: "buttons", pin: "D3",   color: "#fb923c", label: "D3 → Pulsador RESET/PRESET → GND",      note: "En REPOSO cambia preset; corriendo resetea." },
+      { id: "irOut",   stage: 2, comp: "ir",      pin: "D9",   color: "#e879f9", label: "D9 → Sensor IR FC-51 OUT (+5V/GND)",    note: "Etapa v2: cables Macho–Hembra. Entrega LOW al pasar la mano." },
+      { id: "btnModo", stage: 3, comp: "buttons", pin: "D7",   color: "#c084fc", label: "D7 → Pulsador MODO → GND",              note: "Etapa v3: alterna Modo Pomodoro / Modo Luz Auto." },
+      { id: "potA0",   stage: 3, comp: "pot",     pin: "A0",   color: "#2dd4bf", label: "A0 → Potenciómetro pata central",       note: "Etapa v3: cables Macho–Hembra. Extremos a 5V y GND." },
+      { id: "ldrA1",   stage: 3, comp: "ldr",     pin: "A1",   color: "#facc15", label: "A1 → Punto medio LDR + R 4.7 kΩ / 10 kΩ", note: "Etapa v3: 5V → LDR → A1 → R fija → GND." }
     ];
 
     // =========================================================================
@@ -1768,6 +2017,39 @@
         if (cmd === "r") simResetPreset();
         if (cmd === "s") simPrintStatus();
       });
+    });
+
+    // =========================================================================
+    // TM1637 BEGINNER CLOSE-UP INTERACTIVITY
+    // =========================================================================
+    const TM_DETAILS = {
+      all: "<strong>Resumen de los 4 cables Macho–Hembra:</strong> enchufá los 4 extremos <b>hembra</b> en <code>CLK</code>, <code>DIO</code>, <code>VCC</code> y <code>GND</code> del display. Del otro lado (<b>macho</b>), mandá <code>VCC</code> al riel rojo <code>+</code>, <code>GND</code> al riel azul <code>−</code>, <code>CLK</code> al pin <code>4</code> y <code>DIO</code> al pin <code>5</code>. Tocá cualquiera de los botones numerados arriba para aislar un cable por vez.",
+      vcc: "<strong>Cable 1 (VCC — Energía positiva):</strong> enchufá el lado <b>hembra</b> en la patita <code>VCC</code> del display y el lado <b>macho</b> en cualquier agujero del <b>riel rojo (+)</b> de la protoboard (primera mitad, filas 1–30, donde ya conectaste 5V del Arduino). No va a los pines digitales.",
+      gnd: "<strong>Cable 2 (GND — Tierra / negativo):</strong> enchufá el lado <b>hembra</b> en la patita <code>GND</code> del display y el lado <b>macho</b> en cualquier agujero del <b>riel azul (−)</b> de la protoboard (primera mitad, donde ya conectaste GND del Arduino). Con esto el display queda alimentado.",
+      clk: "<strong>Cable 3 (CLK — Reloj de datos):</strong> enchufá el lado <b>hembra</b> en la patita <code>CLK</code> del display y el lado <b>macho</b> directo en el pin digital <b><code>4</code></b> del Arduino Uno. No lleva resistencia.",
+      dio: "<strong>Cable 4 (DIO — Datos de números):</strong> enchufá el lado <b>hembra</b> en la patita <code>DIO</code> del display y el lado <b>macho</b> directo en el pin digital <b><code>5</code></b> del Arduino Uno (el que tiene el simbolito <code>~</code>). No lleva resistencia."
+    };
+
+    function selectTmWire(key) {
+      document.querySelectorAll("#tmStepBtns .tm-step-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tmwire === key);
+      });
+      document.querySelectorAll("#tmZoomSvg .tm-zoom-wire").forEach(path => {
+        path.classList.remove("dimmed", "highlighted");
+        if (key !== "all") {
+          if (path.dataset.tmwire === key) path.classList.add("highlighted");
+          else path.classList.add("dimmed");
+        }
+      });
+      const detailEl = document.getElementById("tmStepDetail");
+      if (detailEl && TM_DETAILS[key]) detailEl.innerHTML = TM_DETAILS[key];
+    }
+
+    document.querySelectorAll("#tmStepBtns .tm-step-btn").forEach(btn => {
+      btn.addEventListener("click", () => selectTmWire(btn.dataset.tmwire));
+    });
+    document.querySelectorAll("#tmZoomSvg .tm-zoom-wire").forEach(path => {
+      path.addEventListener("click", () => selectTmWire(path.dataset.tmwire));
     });
 
     // =========================================================================
